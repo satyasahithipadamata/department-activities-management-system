@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Department Activities Management System</title>
+
+  <!-- Link to the stylesheet (relative path) -->
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+
+<body>
+  <!-- ===== Page header ===== -->
+  <header class="page-header">
+    <h1>Department Activities Management System</h1>
+  </header>
+
+  <!-- ===== Login area: two cards side by side ===== -->
+  <main class="login-area">
+    <div class="cards">
+
+      <!-- ----- Professor login card ----- -->
+      <form class="card" id="professor-form" data-role="professor" novalidate>
+        <h2>Professor Login</h2>
+
+        <!-- Email field -->
+        <div class="field">
+          <label for="professor-email">College Email</label>
+          <input
+            class="email-input"
+            type="email"
+            id="professor-email"
+            name="email"
+            placeholder="name@college.edu"
+            autocomplete="email"
+            aria-describedby="professor-email-error"
+          />
+          <!-- Error message for the email field -->
+          <p class="error email-error" id="professor-email-error" role="alert"></p>
+        </div>
+
+        <!-- Password field with a show/hide toggle -->
+        <div class="field">
+          <label for="professor-password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="password-input"
+              type="password"
+              id="professor-password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              aria-describedby="professor-password-error"
+            />
+            <button
+              class="toggle-password"
+              type="button"
+              data-target="professor-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+          <!-- Error message for the password field -->
+          <p class="error password-error" id="professor-password-error" role="alert"></p>
+        </div>
+
+        <button class="login-btn" type="submit">Login</button>
+      </form>
+
+      <!-- ----- Student login card ----- -->
+      <form class="card" id="student-form" data-role="student" novalidate>
+        <h2>Student Login</h2>
+
+        <!-- Email field -->
+        <div class="field">
+          <label for="student-email">College Email</label>
+          <input
+            class="email-input"
+            type="email"
+            id="student-email"
+            name="email"
+            placeholder="name@college.edu"
+            autocomplete="email"
+            aria-describedby="student-email-error"
+          />
+          <!-- Error message for the email field -->
+          <p class="error email-error" id="student-email-error" role="alert"></p>
+        </div>
+
+        <!-- Password field with a show/hide toggle -->
+        <div class="field">
+          <label for="student-password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="password-input"
+              type="password"
+              id="student-password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              aria-describedby="student-password-error"
+            />
+            <button
+              class="toggle-password"
+              type="button"
+              data-target="student-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+          <!-- Error message for the password field -->
+          <p class="error password-error" id="student-password-error" role="alert"></p>
+        </div>
+
+        <button class="login-btn" type="submit">Login</button>
+
+        <!-- Register link (page not created yet) -->
+        <p class="register-line">New student? <a href="register.html">Register</a></p>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Link to the JavaScript file (relative path) -->
+  <script src="js/login.js"></script>
+</body>
+</html>
