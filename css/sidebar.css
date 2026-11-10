@@ -68,20 +68,80 @@ body.theme-professor {
   color: var(--theme-text);
 }
 
-/* Admin: lavender sidebar with green accents */
+/* Admin: sky blue theme, used only on the admin dashboard */
 body.theme-admin {
-  --page-bg: var(--lavender-light);
-  --sidebar-start: var(--lavender);
-  --sidebar-end: var(--lavender-light);
-  --active-bg: var(--green-medium);
-  --hover-bg: var(--green-soft);
-  --theme-text: var(--dark-purple);
-  --sidebar-shadow: rgba(59, 42, 102, 0.1);
-  --card-shadow: rgba(59, 42, 102, 0.08);
-  --overlay-bg: rgba(59, 42, 102, 0.28);
+  /* Sky blue palette (all admin colours live here) */
+  --sky-page: #f0f9ff; /* page background */
+  --sky-card: #ffffff; /* card background */
+  --sky-border: #e0f2fe; /* card borders, table header */
+  --sky-sidebar-start: #e0f2fe; /* sidebar gradient top */
+  --sky-sidebar-end: #bae6fd; /* sidebar gradient bottom */
+  --sky-primary: #38bdf8; /* buttons and active pill */
+  --sky-primary-hover: #0ea5e9; /* button hover */
+  --sky-heading: #0c4a6e; /* headings */
+  --sky-text: #334155; /* body text */
+  --sky-muted: #64748b; /* secondary text */
+
+  /* Map the shared dashboard variables to the sky blue palette */
+  --page-bg: var(--sky-page);
+  --sidebar-start: var(--sky-sidebar-start);
+  --sidebar-end: var(--sky-sidebar-end);
+  --active-bg: var(--sky-border);
+  --hover-bg: var(--sky-card);
+  --theme-text: var(--sky-heading);
+  --sidebar-shadow: rgba(56, 189, 248, 0.15);
+  --card-shadow: rgba(56, 189, 248, 0.15);
+  --overlay-bg: rgba(14, 165, 233, 0.4);
 
   background: var(--page-bg);
-  color: var(--theme-text);
+  color: var(--sky-text); /* body text */
+}
+
+/* ---------- Admin only: sky blue details ----------
+   These rules are scoped to body.theme-admin, so the student
+   and coordinator dashboards keep their own colours. */
+
+/* The current page in the sidebar: sky blue pill */
+body.theme-admin .nav-link.active {
+  color: #ffffff;
+  background-color: var(--sky-primary);
+}
+
+/* Sky blue logo flower instead of lavender and green */
+body.theme-admin .logo-petal {
+  fill: var(--sky-primary);
+}
+
+body.theme-admin .logo-petal-light {
+  fill: var(--sky-sidebar-end);
+}
+
+body.theme-admin .logo-stem {
+  stroke: var(--sky-primary-hover);
+}
+
+body.theme-admin .logo-leaf {
+  fill: var(--sky-primary-hover);
+}
+
+body.theme-admin .logo-leaf-light {
+  fill: var(--sky-primary);
+}
+
+/* Sky blue focus outlines */
+body.theme-admin .nav-link:focus-visible,
+body.theme-admin .menu-toggle:focus-visible {
+  outline-color: var(--sky-primary-hover);
+}
+
+/* Sky blue hamburger button (mobile only) */
+body.theme-admin .menu-toggle {
+  background: var(--sky-primary);
+  border-radius: 12px;
+}
+
+body.theme-admin .menu-toggle:hover {
+  background: var(--sky-primary-hover);
 }
 
 /* ---------- Fixed sidebar ---------- */

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | Department Activities Management System</title>
+
+  <!-- Reuse the login page styles so both pages look the same -->
+  <link rel="stylesheet" href="css/login.css" />
+
+  <!-- Small additions for the registration form only -->
+  <style>
+    .register-card {
+      width: 420px;
+      max-width: 100%;
+    }
+
+    /* Make the dropdowns match the text inputs from login.css */
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: #3d3357;
+      background: #ffffff;
+      border: 1.5px solid var(--input-border);
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(76, 175, 122, 0.18);
+    }
+
+    .field select.input-error {
+      border-color: var(--red);
+    }
+
+    .field select.input-error:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+    }
+
+    .success-message {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--green-dark);
+      background: #e8f6ee;
+      border-radius: 10px;
+    }
+
+    .success-message[hidden] {
+      display: none;
+    }
+
+    .login-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== Page header (same as the login page) ===== -->
+  <header class="page-header">
+    <h1>Department Activities Management System</h1>
+  </header>
+
+  <!-- ===== Registration area ===== -->
+  <main class="login-area">
+    <div class="cards">
+      <form class="card register-card" id="register-form" novalidate>
+        <h2>Student Registration</h2>
+
+        <!-- General form error -->
+        <p class="error form-error" id="register-form-error" role="alert"></p>
+
+        <!-- Success message after the account is saved -->
+        <p class="success-message" id="register-success" role="status" hidden></p>
+
+        <!-- Full name -->
+        <div class="field">
+          <label for="register-name">Full Name</label>
+          <input
+            type="text"
+            id="register-name"
+            name="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            aria-describedby="register-name-error"
+            required
+          />
+          <p class="error" id="register-name-error" role="alert"></p>
+        </div>
+
+        <!-- College email -->
+        <div class="field">
+          <label for="register-email">College Email</label>
+          <input
+            class="email-input"
+            type="email"
+            id="register-email"
+            name="email"
+            autocomplete="email"
+            aria-describedby="register-email-error"
+            required
+          />
+          <p class="error" id="register-email-error" role="alert"></p>
+        </div>
+
+        <!-- Department -->
+        <div class="field">
+          <label for="register-department">Department</label>
+          <select
+            id="register-department"
+            name="department"
+            aria-describedby="register-department-error"
+            required
+          >
+            <option value="">Select department</option>
+          </select>
+          <p class="error" id="register-department-error" role="alert"></p>
+        </div>
+
+        <!-- Year -->
+        <div class="field">
+          <label for="register-year">Year</label>
+          <select
+            id="register-year"
+            name="year"
+            aria-describedby="register-year-error"
+            required
+          >
+            <option value="">Select year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+          <p class="error" id="register-year-error" role="alert"></p>
+        </div>
+
+        <!-- Password with a show/hide toggle -->
+        <div class="field">
+          <label for="register-password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="password-input"
+              type="password"
+              id="register-password"
+              name="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              aria-describedby="register-password-error"
+              required
+            />
+            <button
+              class="toggle-password"
+              type="button"
+              data-target="register-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+          <p class="error" id="register-password-error" role="alert"></p>
+        </div>
+
+        <!-- Confirm password with its own show/hide toggle -->
+        <div class="field">
+          <label for="register-confirm-password">Confirm Password</label>
+          <div class="password-wrap">
+            <input
+              class="password-input"
+              type="password"
+              id="register-confirm-password"
+              name="confirmPassword"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              aria-describedby="register-confirm-password-error"
+              required
+            />
+            <button
+              class="toggle-password"
+              type="button"
+              data-target="register-confirm-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+          <p class="error" id="register-confirm-password-error" role="alert"></p>
+        </div>
+
+        <button class="login-btn" id="register-submit" type="submit">
+          Create Account
+        </button>
+
+        <!-- Link back to the login page -->
+        <p class="register-line">
+          Already have an account? <a href="login.html">Login</a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- js/data.js must load first: it holds the users and departments -->
+  <script src="js/data.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

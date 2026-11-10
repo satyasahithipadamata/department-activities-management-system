@@ -42,7 +42,7 @@
       </a>
 
       <!-- These links will be connected later -->
-      <a class="nav-link" href="#">
+      <a class="nav-link" href="#available-activities">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="5" width="18" height="16" rx="2" />
           <path d="M8 3v4M16 3v4M3 10h18" />
@@ -135,8 +135,8 @@
             </svg>
           </span>
           <div class="stat-text">
-            <span class="stat-number" id="stat-ongoing">0</span>
-            <span class="stat-label">Ongoing Activities</span>
+            <span class="stat-number" id="stat-open">0</span>
+            <span class="stat-label">Open Activities</span>
           </div>
         </article>
 
@@ -178,18 +178,42 @@
             </svg>
           </span>
           <div class="stat-text">
-            <span class="stat-number" id="stat-past">0</span>
-            <span class="stat-label">Past Activities</span>
+            <span class="stat-number" id="stat-completed">0</span>
+            <span class="stat-label">Completed Activities</span>
           </div>
         </article>
       </div>
 
-      <!-- Ongoing activities (cards are filled in by JavaScript) -->
-      <section class="event-section" aria-labelledby="ongoing-heading">
+      <!-- Available activities (cards are filled in by JavaScript) -->
+      <section class="event-section" id="available-activities" aria-labelledby="available-heading">
         <div class="section-heading">
-          <h2 id="ongoing-heading">Ongoing Activities</h2>
-          <a class="view-all" href="#">View All</a>
+          <h2 id="available-heading">Available Activities</h2>
+
+          <div class="activity-controls">
+            <label class="activity-toggle">
+              <input type="checkbox" id="show-closed-toggle" />
+              <span>Show closed/completed</span>
+            </label>
+
+            <select
+              class="activity-filter-select"
+              id="student-status-filter"
+              aria-label="Filter by status"
+            >
+              <option value="ALL">All</option>
+              <option value="UPCOMING">Upcoming</option>
+              <option value="OPEN">Open</option>
+              <option value="CLOSED">Closed</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+          </div>
         </div>
+
+        <p class="student-message" id="student-message" role="status" hidden></p>
+        <p class="event-empty" id="student-activity-empty" hidden>
+          No activities found for this filter.
+        </p>
 
         <div class="event-grid" id="student-event-grid"></div>
       </section>

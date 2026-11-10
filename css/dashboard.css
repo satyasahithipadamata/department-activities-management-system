@@ -180,7 +180,7 @@
 }
 
 /* =========================================================
-   Section heading ("Ongoing Events" / "Your Events")
+   Section heading ("Available Activities" / "Your Events")
    ========================================================= */
 .event-section {
   margin-top: 40px;
@@ -188,9 +188,10 @@
 
 .section-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
   margin-bottom: 18px;
 }
 
@@ -198,6 +199,75 @@
   margin: 0;
   font-size: clamp(1.35rem, 2.4vw, 1.7rem);
   color: var(--theme-text);
+}
+
+/* Student activity filters */
+.activity-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 16px;
+}
+
+.activity-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--theme-text);
+  cursor: pointer;
+}
+
+.activity-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.activity-filter-select {
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--theme-text);
+  background: #ffffff;
+  border: 1.5px solid var(--active-bg);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.activity-filter-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(76, 175, 122, 0.18);
+  outline: none;
+}
+
+.student-message {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--dark-green);
+  background: var(--green-soft);
+  border-radius: 10px;
+}
+
+.student-message.is-error {
+  color: #b3261e;
+  background: #fdecea;
+}
+
+.event-empty {
+  margin: 0 0 16px;
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--theme-text);
+  background: #ffffff;
+  border: 1px dashed var(--active-bg);
+  border-radius: 12px;
 }
 
 .view-all {
@@ -278,11 +348,28 @@
   padding: 20px;
 }
 
+.event-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.event-title-row .status-badge {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 .event-title {
   margin: 0 0 12px;
   font-size: 1.12rem;
   line-height: 1.35;
   color: var(--theme-text);
+}
+
+.event-title-row .event-title {
+  margin-bottom: 0;
 }
 
 .event-meta {
@@ -359,6 +446,24 @@
   background: var(--lavender-medium);
 }
 
+/* Registration has not opened yet: soft green */
+.btn-register.is-upcoming {
+  color: var(--dark-green);
+  background: var(--green-soft);
+}
+
+/* Activity already finished: neutral */
+.btn-register.is-completed {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+/* Activity cancelled: soft red */
+.btn-register.is-cancelled {
+  color: #b3261e;
+  background: #fdecea;
+}
+
 /* Small reason text under a disabled button */
 .eligibility-note {
   margin: 6px 0 0;
@@ -426,11 +531,34 @@
   min-width: 0;
 }
 
+.row-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.row-title-row .status-badge {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 .row-title {
   margin: 0 0 6px;
   font-size: 1.08rem;
   line-height: 1.3;
   color: var(--theme-text);
+}
+
+.row-title-row .row-title {
+  margin-bottom: 0;
+}
+
+.row-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .row-meta {
@@ -509,7 +637,9 @@
 }
 
 /* =========================================================
-   Admin dashboard table
+   Admin dashboard table (sky blue)
+   This table class is only used on the admin page, so it can
+   use the --sky-* variables from body.theme-admin.
    ========================================================= */
 .table-scroll {
   overflow-x: auto; /* allows scrolling on small screens */
@@ -520,10 +650,10 @@
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid var(--active-bg);
+  background: var(--sky-card);
+  border: 1px solid var(--sky-border);
   border-radius: 16px;
-  box-shadow: 0 10px 26px var(--card-shadow);
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
 }
 
 .activity-table th {
@@ -531,18 +661,613 @@
   text-align: left;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.95rem;
-  background: var(--active-bg);
+  color: var(--sky-heading);
+  background: var(--sky-border);
 }
 
 .activity-table td {
   padding: 14px 16px;
   font-size: 0.92rem;
-  border-top: 1px solid var(--active-bg);
+  color: var(--sky-text);
+  border-top: 1px solid var(--sky-border);
 }
 
-/* Green accent when a row is hovered */
+/* Light sky blue accent when a row is hovered */
 .activity-table tbody tr:hover {
+  background: var(--sky-page);
+}
+
+/* =========================================================
+   Admin dashboard - sky blue theme extras
+   Every rule is scoped to body.theme-admin so the student and
+   coordinator dashboards keep their own colours.
+   ========================================================= */
+
+/* Light blue gradient accent on the four stat cards */
+body.theme-admin .stat-card {
+  background: linear-gradient(160deg, var(--sky-card), var(--sky-page));
+  border-color: var(--sky-border);
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+}
+
+/* Stat numbers use the heading colour */
+body.theme-admin .stat-number {
+  color: var(--sky-heading);
+}
+
+/* Muted secondary text (welcome subtitle and email) */
+body.theme-admin .welcome-subtitle,
+body.theme-admin .welcome-email {
+  color: var(--sky-muted);
+  opacity: 1;
+}
+
+/* Admin-only icon chip colours (sky blue) */
+.tint-sky-light {
+  background: var(--sky-border);
+}
+
+.tint-sky-medium {
+  background: var(--sky-sidebar-end);
+}
+
+/* =========================================================
+   Admin pages - toolbars, tables, modals and toasts
+   These classes are only used on admin pages, so the sky
+   blue variables from body.theme-admin always apply.
+   ========================================================= */
+
+/* ---------- Toolbar (search box, filters, add button) ---------- */
+.page-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-input,
+.filter-select {
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--sky-text);
+  background: #ffffff;
+  border: 1.5px solid var(--sky-border);
+  border-radius: 10px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.filter-select {
+  min-width: 150px;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  border-color: var(--sky-primary);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  outline: none;
+}
+
+/* ---------- Summary chips (small count cards) ---------- */
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.summary-chip {
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid var(--sky-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.12);
+}
+
+.chip-number {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--sky-heading);
+}
+
+.chip-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: var(--sky-muted);
+}
+
+/* ---------- Buttons ---------- */
+/* Primary: bright sky blue with very dark blue text (AA) */
+.btn-sky {
+  padding: 10px 18px;
+  color: #082f49;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: var(--sky-primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-sky:hover {
+  background: var(--sky-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-sky:focus-visible,
+.btn-ghost:focus-visible,
+.btn-danger:focus-visible,
+.btn-mini:focus-visible {
+  outline: 2px solid var(--sky-primary-hover);
+  outline-offset: 2px;
+}
+
+/* Secondary: white with a sky blue border */
+.btn-ghost {
+  padding: 10px 18px;
+  color: var(--sky-muted);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1.5px solid var(--sky-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--sky-page);
+}
+
+/* Danger: muted red (the project colour for errors) */
+.btn-danger {
+  padding: 10px 18px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: #b3261e;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-danger:hover {
+  background: #93251f;
+}
+
+/* Small buttons inside table rows */
+.btn-mini {
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-edit {
+  color: #075985;
+  background: var(--sky-border);
+}
+
+.btn-edit:hover {
+  background: var(--sky-sidebar-end);
+}
+
+.btn-view {
+  color: #0c4a6e;
+  background: var(--sky-sidebar-end);
+}
+
+.btn-view:hover {
+  background: var(--sky-primary);
+}
+
+.btn-remove {
+  color: #b3261e;
+  background: #fdecea;
+}
+
+.btn-remove:hover {
+  background: #f9d9d5;
+}
+
+.btn-cancel {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.btn-cancel:hover {
+  background: #fde68a;
+}
+
+/* Row of several small buttons */
+.row-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- Badges and chips ---------- */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-upcoming {
+  background: var(--sky-border);
+  color: #075985;
+}
+
+.badge-open {
   background: var(--green-soft);
+  color: var(--dark-green);
+}
+
+.badge-closed {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-completed {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.badge-cancelled {
+  background: #fdecea;
+  color: #b3261e;
+}
+
+.badge-active {
+  background: var(--sky-sidebar-end);
+  color: #0c4a6e;
+}
+
+.badge-inactive {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.code-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sky-border);
+  color: #075985;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Muted count text next to a heading */
+.muted-text {
+  font-size: 0.88rem;
+  color: var(--sky-muted);
+}
+
+/* ---------- Empty states ---------- */
+.empty-state {
+  margin: 0;
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--sky-muted);
+  background: #ffffff;
+  border: 1px dashed var(--sky-border);
+  border-radius: 12px;
+}
+
+/* ---------- Modals ---------- */
+.dams-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 165, 233, 0.35);
+}
+
+.dams-modal-overlay.is-open {
+  display: flex;
+}
+
+.dams-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--sky-card);
+  border: 1px solid var(--sky-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(56, 189, 248, 0.25);
+}
+
+.dams-modal-overlay.is-open .dams-modal {
+  animation: modal-pop 0.18s ease;
+}
+
+@keyframes modal-pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.dams-modal-small {
+  max-width: 400px;
+}
+
+.dams-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 0;
+}
+
+.dams-modal-header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  color: var(--sky-heading);
+}
+
+.dams-modal-close {
+  width: 34px;
+  height: 34px;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--sky-muted);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dams-modal-close:hover {
+  background: var(--sky-page);
+  color: var(--sky-heading);
+}
+
+.dams-modal-close:focus-visible {
+  outline: 2px solid var(--sky-primary-hover);
+  outline-offset: 2px;
+}
+
+.dams-modal-body {
+  padding: 16px 22px;
+}
+
+.dams-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 22px 20px;
+}
+
+.confirm-message {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--sky-text);
+}
+
+/* ---------- Modal form fields ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.span-2 {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sky-heading);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.93rem;
+  color: var(--sky-text);
+  background: #ffffff;
+  border: 1.5px solid var(--sky-border);
+  border-radius: 10px;
+}
+
+.form-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--sky-primary);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  outline: none;
+}
+
+/* Read-only inputs look calmer */
+.form-field input[readonly] {
+  color: var(--sky-muted);
+  background: var(--sky-page);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #b3261e;
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--sky-muted);
+}
+
+/* Red banner at the top of a form */
+.error-banner {
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 0.85rem;
+  color: #b3261e;
+}
+
+.error-banner:empty {
+  display: none;
+}
+
+/* Checkbox rows (eligibility years) */
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--sky-text);
+}
+
+.check-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sky-primary);
+}
+
+/* Multi-select list for eligible departments */
+.select-multiple {
+  min-height: 96px;
+}
+
+/* ---------- Read-only details list (View modal) ---------- */
+.details-list {
+  margin: 0;
+}
+
+.details-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 0.92rem;
+  border-bottom: 1px solid var(--sky-border);
+}
+
+.details-list div:last-child {
+  border-bottom: none;
+}
+
+.details-list dt {
+  margin: 0;
+  color: var(--sky-muted);
+}
+
+.details-list dd {
+  margin: 0;
+  text-align: right;
+  color: var(--sky-text);
+}
+
+.details-list p {
+  margin: 0;
+  padding: 8px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--sky-text);
+}
+
+/* ---------- Toasts ---------- */
+#toast-holder {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  min-width: 220px;
+  max-width: 340px;
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+  animation: toast-in 0.2s ease;
+}
+
+.toast-success {
+  background: var(--sky-border);
+  border-left: 4px solid var(--sky-primary);
+  color: var(--sky-heading);
+}
+
+.toast-error {
+  background: #fdecea;
+  border-left: 4px solid #d93025;
+  color: #b3261e;
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* =========================================================
@@ -596,5 +1321,30 @@
   .main-content {
     margin-left: 0;
     padding: 24px 20px 40px;
+  }
+}
+
+/* Admin pages: form fields and toolbar stack on small screens */
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-toolbar {
+    align-items: stretch;
+  }
+
+  .search-input,
+  .filter-select {
+    max-width: none;
+  }
+
+  #toast-holder {
+    left: 20px;
+    right: 20px;
+  }
+
+  .toast {
+    max-width: none;
   }
 }

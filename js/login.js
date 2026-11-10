@@ -10,49 +10,11 @@ const studentForm = document.getElementById("student-form");
 const adminForm = document.getElementById("admin-form");
 
 // ---------- 1a. Demo accounts ----------
-// These are hardcoded for now and will be replaced by a real
-// backend later. Each role has a LIST of accounts.
-// Note: the role key "professor" is shown to users as "Coordinator".
-const demoAccounts = {
-  professor: [
-    {
-      email: "professor@svecw.edu.in",
-      password: "123456",
-      name: "Prof. Sharma",
-      department: "Computer Science",
-    },
-  ],
-  student: [
-    {
-      email: "student@svecw.edu.in",
-      password: "123456",
-      name: "Ananya",
-      department: "Computer Science",
-      year: 3,
-    },
-    {
-      email: "student2@svecw.edu.in",
-      password: "123456",
-      name: "Ravi",
-      department: "Electronics",
-      year: 2,
-    },
-    {
-      email: "student3@svecw.edu.in",
-      password: "123456",
-      name: "Meera",
-      department: "Mechanical",
-      year: 4,
-    },
-  ],
-  admin: [
-    {
-      email: "admin@svecw.edu.in",
-      password: "123456",
-      name: "Admin",
-    },
-  ],
-};
+// The accounts now come from js/data.js (getUsers), so the
+// admin "Manage Users" page and the login page always agree.
+// NOTE: this list will be replaced by a real backend
+// (Flask + MySQL) later.
+// The role key "professor" is shown to users as "Coordinator".
 
 // ---------- 2. Show / hide password (each card on its own) ----------
 // Every toggle button has a data-target attribute holding the
@@ -136,22 +98,34 @@ function validateForm(form) {
     isValid = false;
   }
 
-  // --- If the format is valid, check the demo accounts ---
+  // --- If the format is valid, check the user accounts ---
   if (isValid) {
     const role = form.dataset.role; // "professor", "student" or "admin"
-    const accounts = demoAccounts[role]; // the list for this card's role
 
-    // find() looks through the list for an account where both the
-    // email and the password match. Each card only searches its own
-    // role's list, so a student cannot log in on the professor card.
-    const matchedAccount = accounts.find(function (account) {
-      return (
-        email.toLowerCase() === account.email.toLowerCase() &&
-        password === account.password
-      );
-    });
+    // Each card only searches its own role's users, so a
+    // student cannot log in on the coordinator card.
+    // (getUsers() lives in js/data.js and is shared with
+    // the admin "Manage Users" page.)
+    const matchedAccount = getUsers()
+      .filter(function (user) {
+        return user.role === role;
+      })
+      .find(function (user) {
+        return (
+          email.toLowerCase() === user.email.toLowerCase() &&
+          password === user.password
+        );
+      });
 
     if (matchedAccount) {
+      // Deactivated accounts cannot log in.
+      const accountStatus = String(matchedAccount.status || "").toLowerCase();
+
+      if (accountStatus === "inactive") {
+        formError.textContent = "Account is deactivated";
+        return;
+      }
+
       // Save the login details for the dashboard pages
       sessionStorage.setItem("role", role);
       sessionStorage.setItem("email", email);

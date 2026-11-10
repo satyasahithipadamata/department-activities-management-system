@@ -23,24 +23,29 @@ const activities = getActivities().filter(function (activity) {
 // ---------- Small number cards ----------
 function countActivities(status) {
   return activities.filter(function (activity) {
-    return activity.status === status;
+    return getActivityStatus(activity) === status;
   }).length;
 }
 
-// Add up the registrations and the maximum places.
-const totalRegistrations = activities.reduce(function (sum, activity) {
-  return sum + getRegisteredCount(activity.id);
-}, 0);
+function updateStats() {
+  // Add up the registrations and the maximum places.
+  const totalRegistrations = activities.reduce(function (sum, activity) {
+    return sum + getRegisteredCount(activity.id);
+  }, 0);
 
-const totalMaxParticipants = activities.reduce(function (sum, activity) {
-  return sum + activity.maxParticipants;
-}, 0);
+  const totalMaxParticipants = activities.reduce(function (sum, activity) {
+    return sum + activity.maxParticipants;
+  }, 0);
 
-document.getElementById("stat-ongoing").textContent = countActivities("ongoing");
-document.getElementById("stat-registrations").textContent = totalRegistrations;
-document.getElementById("stat-upcoming").textContent = countActivities("upcoming");
-document.getElementById("stat-max-participants").textContent =
-  totalMaxParticipants;
+  document.getElementById("stat-open").textContent =
+    countActivities(ACTIVITY_STATUS.OPEN);
+  document.getElementById("stat-registrations").textContent =
+    totalRegistrations;
+  document.getElementById("stat-upcoming").textContent =
+    countActivities(ACTIVITY_STATUS.UPCOMING);
+  document.getElementById("stat-max-participants").textContent =
+    totalMaxParticipants;
+}
 
 // ---------- Simple inline SVG pictures ----------
 const laptopIcon = `
@@ -102,6 +107,8 @@ function createActivityRow(activity, index) {
     "thumb-lavender",
   ];
 
+  const status = getActivityStatus(activity);
+
   return `
     <article class="event-row">
       <div class="row-thumb ${thumbClasses[index % 3]}">
@@ -109,7 +116,10 @@ function createActivityRow(activity, index) {
       </div>
 
       <div class="row-info">
-        <h3 class="row-title">${activity.title}</h3>
+        <div class="row-title-row">
+          <h3 class="row-title">${activity.title}</h3>
+          ${statusBadge(status)}
+        </div>
         <p class="row-meta">
           ${tagIcon}
           <span>${activity.type}</span>
@@ -131,11 +141,69 @@ function createActivityRow(activity, index) {
         <span class="registration-label">Registrations</span>
       </div>
 
-      <!-- Details page not created yet -->
-      <a class="btn-details" href="#">View Details</a>
+      <div class="row-action-stack">
+        <!-- Details page not created yet -->
+        <a class="btn-details" href="#">View Details</a>
+        ${status === ACTIVITY_STATUS.CANCELLED ? "" : `
+          <button
+            class="btn-mini btn-cancel"
+            type="button"
+            data-activity-id="${activity.id}"
+          >Cancel</button>`}
+      </div>
     </article>`;
 }
 
 // ---------- Draw the activity rows ----------
 const eventList = document.getElementById("professor-event-list");
-eventList.innerHTML = activities.map(createActivityRow).join("");
+
+function renderRows() {
+  eventList.innerHTML = activities.map(createActivityRow).join("");
+  updateStats();
+}
+
+renderRows();
+
+// ---------- Cancel an activity ----------
+eventList.addEventListener("click", function (event) {
+  const button = event.target.closest(".btn-cancel");
+
+  if (!button) {
+    return;
+  }
+
+  const id = Number(button.dataset.activityId);
+  const activity = getActivityById(id);
+
+  if (!activity) {
+    return;
+  }
+
+  confirmDialog({
+    title: "Cancel activity",
+    message:
+      "Cancel \"" + activity.title + "\"? Existing registrations will be " +
+      "kept, but no new registrations will be accepted.",
+    confirmLabel: "Cancel activity",
+    onConfirm: function () {
+      const result = cancelActivity(id);
+
+      if (!result.ok) {
+        showToast(result.error, "error");
+        return;
+      }
+
+      // Update the copy used by this page and draw it again.
+      const current = activities.find(function (item) {
+        return item.id === id;
+      });
+
+      if (current) {
+        current.cancelled = true;
+      }
+
+      renderRows();
+      showToast("Activity cancelled.");
+    },
+  });
+});

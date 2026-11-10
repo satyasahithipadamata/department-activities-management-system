@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Activities | Department Activities Management System</title>
+
+  <!-- Relative stylesheet links -->
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<!-- Sky blue admin theme -->
+<body class="theme-admin" data-role="admin">
+
+  <!-- ===== Fixed sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- 1. Logo area -->
+    <div class="sidebar-logo">
+      <svg class="logo-flower" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+        <path class="logo-petal" d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" />
+        <path class="logo-petal" d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" />
+        <path class="logo-petal-light" d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" />
+        <path class="logo-stem" d="M12 13v13" />
+        <path class="logo-leaf" d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" />
+        <path class="logo-leaf-light" d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" />
+      </svg>
+      <span class="logo-text">Department Activities<br />Management System</span>
+    </div>
+
+    <!-- 2. Navigation links -->
+    <nav class="sidebar-nav" aria-label="Admin navigation">
+      <a class="nav-link" href="admin-dashboard.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="nav-link" href="admin-departments.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 21V8l8-5 8 5v13" />
+          <path d="M9 21v-6h6v6M2 21h20" />
+        </svg>
+        <span>Manage Departments</span>
+      </a>
+
+      <a class="nav-link" href="admin-users.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" />
+          <circle cx="17" cy="9" r="2.5" />
+          <path d="M15 20c0-2.4 1.6-4 3.5-4S22 17.6 22 20" />
+        </svg>
+        <span>Manage Users</span>
+      </a>
+
+      <!-- This page is current -->
+      <a class="nav-link active" href="admin-activities.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M8 3v4M16 3v4M3 10h18" />
+        </svg>
+        <span>Manage Activities</span>
+      </a>
+
+      <a class="nav-link" href="admin-registrations.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="5" y="4" width="14" height="17" rx="2" />
+          <path d="M9 4V3h6v1M9 11h6M9 15h4" />
+        </svg>
+        <span>Manage Registrations</span>
+      </a>
+    </nav>
+
+    <!-- 3. Divider, then Logout -->
+    <div class="sidebar-divider"></div>
+
+    <a class="nav-link logout-link" id="logout-link" href="login.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="M16 17l5-5-5-5" />
+        <path d="M21 12H9" />
+      </svg>
+      <span>Logout</span>
+    </a>
+
+    <!-- 4. Soft decorative tulip behind the menu -->
+    <svg class="sidebar-decoration" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+      <path d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" fill="currentColor" opacity="0.6" />
+      <path d="M12 13v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="currentColor" />
+      <path d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor" opacity="0.7" />
+    </svg>
+  </aside>
+
+  <!-- Dark overlay used to close the sidebar on mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ===== Main content area ===== -->
+  <main class="main-content">
+
+    <!-- Hamburger button (shown only on small screens) -->
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="sidebar"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <!-- Page heading + logged-in email -->
+    <header class="welcome">
+      <h1>Manage Activities</h1>
+      <p class="welcome-subtitle">
+        Review, edit or remove activities posted by the coordinators.
+      </p>
+      <p class="welcome-email" id="welcome-email"></p>
+    </header>
+
+    <!-- ===== Activity management ===== -->
+    <section class="dashboard">
+
+      <!-- Filters -->
+      <div class="page-toolbar">
+        <select class="filter-select" id="filter-department" aria-label="Filter by department"></select>
+
+        <select class="filter-select" id="filter-type" aria-label="Filter by type">
+          <option value="">All types</option>
+          <option value="Academic">Academic</option>
+          <option value="Technical">Technical</option>
+          <option value="Cultural">Cultural</option>
+          <option value="Extracurricular">Extracurricular</option>
+        </select>
+
+        <select class="filter-select" id="filter-status" aria-label="Filter by status">
+          <option value="ALL">All</option>
+          <option value="UPCOMING">Upcoming</option>
+          <option value="OPEN">Open</option>
+          <option value="CLOSED">Closed</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+
+        <input
+          class="search-input"
+          id="activity-search"
+          type="search"
+          placeholder="Search by title or venue..."
+          aria-label="Search activities"
+        />
+
+        <button class="btn-ghost" id="clear-filters" type="button">Clear filters</button>
+      </div>
+
+      <!-- Activities table -->
+      <section class="event-section" aria-labelledby="activities-heading">
+        <div class="section-heading">
+          <h2 id="activities-heading">Activities</h2>
+          <span class="muted-text" id="activity-count"></span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="activity-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Department</th>
+                <th>Date &amp; Time</th>
+                <th>Venue</th>
+                <th>Registered</th>
+                <th>Deadline</th>
+                <th>Posted By</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="activity-table"></tbody>
+          </table>
+        </div>
+
+        <!-- Shown when the table has no rows -->
+        <p class="empty-state" id="activity-empty" hidden>No activities found</p>
+      </section>
+    </section>
+
+    <!-- ===== View details modal (read-only) ===== -->
+    <div class="dams-modal-overlay" id="view-modal">
+      <div class="dams-modal" role="dialog" aria-modal="true" aria-labelledby="view-modal-title">
+        <div class="dams-modal-header">
+          <h2 id="view-modal-title">Activity Details</h2>
+          <button class="dams-modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+        </div>
+
+        <div class="dams-modal-body">
+          <dl class="details-list" id="view-details"></dl>
+        </div>
+
+        <div class="dams-modal-footer">
+          <button class="btn-ghost" type="button" data-close-modal>Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Edit activity modal ===== -->
+    <div class="dams-modal-overlay" id="edit-modal">
+      <div class="dams-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="dams-modal-header">
+          <h2 id="edit-modal-title">Edit Activity</h2>
+          <button class="dams-modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+        </div>
+
+        <form id="edit-form" novalidate>
+          <div class="dams-modal-body">
+            <p class="error-banner" id="edit-form-error" role="alert"></p>
+
+            <div class="form-grid">
+              <div class="form-field span-2">
+                <label for="activity-title">Title</label>
+                <input id="activity-title" type="text" />
+                <p class="field-error" id="activity-title-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-type">Type</label>
+                <select id="activity-type">
+                  <option value="Academic">Academic</option>
+                  <option value="Technical">Technical</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Extracurricular">Extracurricular</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-department">Department</label>
+                <select id="activity-department"></select>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-date">Date</label>
+                <input id="activity-date" type="date" />
+                <p class="field-error" id="activity-date-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-time">Time</label>
+                <input id="activity-time" type="text" placeholder="10:00 AM" />
+                <p class="field-error" id="activity-time-error"></p>
+              </div>
+
+              <div class="form-field span-2">
+                <label for="activity-venue">Venue</label>
+                <input id="activity-venue" type="text" />
+                <p class="field-error" id="activity-venue-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-deadline">Registration Deadline</label>
+                <input id="activity-deadline" type="date" />
+                <p class="field-error" id="activity-deadline-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-registration-start">Registration Opens</label>
+                <input id="activity-registration-start" type="date" />
+                <p class="field-error" id="activity-registration-start-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-limit">Participant Limit</label>
+                <input id="activity-limit" type="number" min="1" />
+                <p class="field-error" id="activity-limit-error"></p>
+              </div>
+
+              <div class="form-field span-2">
+                <label>Eligible Years</label>
+                <div class="check-row">
+                  <label class="check-item">
+                    <input type="checkbox" class="year-check" value="1" /> Year 1
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="year-check" value="2" /> Year 2
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="year-check" value="3" /> Year 3
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="year-check" value="4" /> Year 4
+                  </label>
+                </div>
+                <p class="field-error" id="activity-years-error"></p>
+              </div>
+
+              <div class="form-field span-2">
+                <label class="check-item">
+                  <input type="checkbox" id="all-departments" />
+                  Open to all departments
+                </label>
+
+                <label for="activity-departments">Eligible Departments</label>
+                <select id="activity-departments" class="select-multiple" multiple size="4"></select>
+                <p class="field-error" id="activity-departments-error"></p>
+              </div>
+
+              <div class="form-field span-2">
+                <label for="activity-description">Description</label>
+                <textarea id="activity-description"></textarea>
+                <p class="field-error" id="activity-description-error"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dams-modal-footer">
+            <button class="btn-ghost" type="button" data-close-modal>Cancel</button>
+            <button class="btn-sky" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Relative script links -->
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin-ui.js"></script>
+  <script src="js/admin-activities.js"></script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

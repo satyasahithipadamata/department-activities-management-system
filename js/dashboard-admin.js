@@ -1,28 +1,22 @@
 /* =========================================================
    DAMS Dashboard - Admin cards
    Fills the summary numbers and the "Recent Activities"
-   table for the admin dashboard.
+   table. All numbers are calculated live from js/data.js,
+   so they update automatically after changes made on the
+   Manage ... pages.
    ========================================================= */
 
 // ---------- Stat cards ----------
+// Every number comes straight from the shared data, never
+// from a hardcoded list.
+// (js/data.js will be replaced by a real backend later.)
 
-// Departments come straight from the shared data.
+// Departments card is always counted from getDepartments().
 document.getElementById("stat-departments").textContent =
   getDepartments().length;
 
-// Users: the demo accounts from js/login.js.
-// This list mirrors them and will be replaced by the backend.
-const demoUsers = [
-  "professor@svecw.edu.in", // shown as Coordinator
-  "student@svecw.edu.in",
-  "student2@svecw.edu.in",
-  "student3@svecw.edu.in",
-  "admin@svecw.edu.in",
-];
+document.getElementById("stat-users").textContent = getUsers().length;
 
-document.getElementById("stat-users").textContent = demoUsers.length;
-
-// Activities and registrations from the shared data.
 document.getElementById("stat-activities").textContent =
   getActivities().length;
 
@@ -42,11 +36,12 @@ const recentActivities = getActivities()
 function createActivityRow(activity) {
   return `
     <tr>
-      <td>${activity.title}</td>
-      <td>${activity.department}</td>
-      <td>${activity.type}</td>
+      <td>${escapeHtml(activity.title)}</td>
+      <td>${escapeHtml(activity.department)}</td>
+      <td>${escapeHtml(activity.type)}</td>
       <td>${formatDate(activity.date)}</td>
       <td>${getRegisteredCount(activity.id)} / ${activity.maxParticipants}</td>
+      <td>${statusBadge(getActivityStatus(activity))}</td>
     </tr>`;
 }
 

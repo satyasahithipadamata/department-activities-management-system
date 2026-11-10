@@ -17,7 +17,7 @@ document.getElementById("welcome-name").textContent =
 // ---------- Small number cards ----------
 function countActivities(status) {
   return activities.filter(function (activity) {
-    return activity.status === status;
+    return getActivityStatus(activity) === status;
   }).length;
 }
 
@@ -28,10 +28,25 @@ function updateRegistrationStat() {
     myRegistrations.length;
 }
 
-document.getElementById("stat-ongoing").textContent = countActivities("ongoing");
-document.getElementById("stat-upcoming").textContent = countActivities("upcoming");
-document.getElementById("stat-past").textContent = countActivities("past");
+document.getElementById("stat-open").textContent =
+  countActivities(ACTIVITY_STATUS.OPEN);
+document.getElementById("stat-upcoming").textContent =
+  countActivities(ACTIVITY_STATUS.UPCOMING);
+document.getElementById("stat-completed").textContent =
+  countActivities(ACTIVITY_STATUS.COMPLETED);
 updateRegistrationStat();
+
+// ---------- Filters and messages ----------
+const showClosedToggle = document.getElementById("show-closed-toggle");
+const studentStatusFilter = document.getElementById("student-status-filter");
+const studentMessage = document.getElementById("student-message");
+const studentEmpty = document.getElementById("student-activity-empty");
+
+function showStudentMessage(message, isError) {
+  studentMessage.textContent = message;
+  studentMessage.hidden = !message;
+  studentMessage.classList.toggle("is-error", Boolean(isError));
+}
 
 // ---------- Simple inline SVG pictures ----------
 const laptopIcon = `
@@ -112,6 +127,9 @@ function createActivityCard(activity, index) {
     "banner-lavender-light",
   ];
 
+  // The status is calculated from the dates and the count.
+  const status = getActivityStatus(activity);
+
   // Check if this student is already registered.
   const isRegistered = getRegistrationsForStudent(studentEmail).some(
     function (registration) {
@@ -122,10 +140,9 @@ function createActivityCard(activity, index) {
   // Check the eligibility rules for this student.
   const check = checkEligibility(student, activity);
 
-  // Check if the activity has no places left, or is closed.
+  // A closed activity is "Full" when the participant limit is the reason.
   const isFull =
-    getRegisteredCount(activity.id) >= activity.maxParticipants;
-  const isClosed = isDeadlinePassed(activity);
+    getRegisteredCount(activity.id) >= Number(activity.maxParticipants);
 
   // Decide what the button should say (checked in this order).
   let buttonText = "Register";
@@ -137,19 +154,27 @@ function createActivityCard(activity, index) {
     buttonText = "Registered";
     buttonClass = "btn-register is-registered";
     buttonDisabled = "disabled";
+  } else if (status === ACTIVITY_STATUS.CANCELLED) {
+    buttonText = "Cancelled";
+    buttonClass = "btn-register is-cancelled";
+    buttonDisabled = "disabled";
+  } else if (status === ACTIVITY_STATUS.COMPLETED) {
+    buttonText = "Completed";
+    buttonClass = "btn-register is-completed";
+    buttonDisabled = "disabled";
+  } else if (status === ACTIVITY_STATUS.UPCOMING) {
+    buttonText = "Opens on " + formatDate(activity.registrationStart);
+    buttonClass = "btn-register is-upcoming";
+    buttonDisabled = "disabled";
+  } else if (status === ACTIVITY_STATUS.CLOSED) {
+    buttonText = isFull ? "Full" : "Closed";
+    buttonClass = isFull ? "btn-register is-full" : "btn-register is-closed";
+    buttonDisabled = "disabled";
   } else if (!check.eligible) {
     buttonText = "Not eligible";
     buttonClass = "btn-register is-not-eligible";
     buttonDisabled = "disabled";
     noteText = check.reason; // small text under the button
-  } else if (isFull) {
-    buttonText = "Full";
-    buttonClass = "btn-register is-full";
-    buttonDisabled = "disabled";
-  } else if (isClosed) {
-    buttonText = "Closed";
-    buttonClass = "btn-register is-closed";
-    buttonDisabled = "disabled";
   }
 
   return `
@@ -159,7 +184,10 @@ function createActivityCard(activity, index) {
       </div>
 
       <div class="event-body">
-        <h3 class="event-title">${activity.title}</h3>
+        <div class="event-title-row">
+          <h3 class="event-title">${activity.title}</h3>
+          ${statusBadge(status)}
+        </div>
 
         <p class="event-meta">
           ${tagIcon}
@@ -198,15 +226,34 @@ function createActivityCard(activity, index) {
     </article>`;
 }
 
-// ---------- Draw the ongoing activity cards ----------
+// ---------- Draw the available activity cards ----------
 const eventGrid = document.getElementById("student-event-grid");
 
 function renderCards() {
-  const ongoingActivities = activities.filter(function (activity) {
-    return activity.status === "ongoing";
+  const selectedStatus = studentStatusFilter.value;
+  const showClosed = showClosedToggle.checked;
+
+  const visible = activities.filter(function (activity) {
+    const status = getActivityStatus(activity);
+
+    // A specific status always shows exactly those activities.
+    if (selectedStatus !== "ALL") {
+      return status === selectedStatus;
+    }
+
+    // The default view hides closed, completed and cancelled.
+    if (!showClosed) {
+      return (
+        status === ACTIVITY_STATUS.UPCOMING ||
+        status === ACTIVITY_STATUS.OPEN
+      );
+    }
+
+    return true;
   });
 
-  eventGrid.innerHTML = ongoingActivities.map(createActivityCard).join("");
+  eventGrid.innerHTML = visible.map(createActivityCard).join("");
+  studentEmpty.hidden = visible.length > 0;
 }
 
 renderCards();
@@ -224,9 +271,12 @@ eventGrid.addEventListener("click", function (event) {
   const activityId = Number(button.dataset.activityId);
   const result = registerForActivity(studentEmail, activityId);
 
-  if (result === "success") {
-    // Draw the cards again so the button and the counts update.
-    renderCards();
-    updateRegistrationStat();
-  }
+  // Draw the cards again so the button and the counts update.
+  renderCards();
+  updateRegistrationStat();
+  showStudentMessage(result.message, !result.ok);
 });
+
+// ---------- Filter controls ----------
+showClosedToggle.addEventListener("change", renderCards);
+studentStatusFilter.addEventListener("change", renderCards);
