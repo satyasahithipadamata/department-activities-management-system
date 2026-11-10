@@ -145,9 +145,16 @@ function validateForm(form) {
     // email and the password match. Each card only searches its own
     // role's list, so a student cannot log in on the professor card.
     const matchedAccount = accounts.find(function (account) {
+      // Demo-only: js/data.js stores name/password changes made on the
+      // profile page. This will be replaced by a Flask API later.
+      const expectedPassword = getDemoUserPassword(
+        account.email,
+        account.password
+      );
+
       return (
         email.toLowerCase() === account.email.toLowerCase() &&
-        password === account.password
+        password === expectedPassword
       );
     });
 
@@ -158,7 +165,11 @@ function validateForm(form) {
 
       // Also save the name, department and year so the
       // dashboards can show them (empty string if not set).
-      sessionStorage.setItem("name", matchedAccount.name || "");
+      // The name can be updated from the student profile page.
+      sessionStorage.setItem(
+        "name",
+        getDemoUserName(matchedAccount.email, matchedAccount.name || "")
+      );
       sessionStorage.setItem("department", matchedAccount.department || "");
       sessionStorage.setItem("year", matchedAccount.year || "");
 
