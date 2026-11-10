@@ -147,10 +147,10 @@ function validateForm(form) {
     const matchedAccount = accounts.find(function (account) {
       // Demo-only: js/data.js stores name/password changes made on the
       // profile page. This will be replaced by a Flask API later.
-      const expectedPassword = getDemoUserPassword(
-        account.email,
-        account.password
-      );
+      const expectedPassword =
+        typeof getDemoUserPassword === "function"
+          ? getDemoUserPassword(account.email, account.password)
+          : account.password;
 
       return (
         email.toLowerCase() === account.email.toLowerCase() &&
@@ -166,10 +166,12 @@ function validateForm(form) {
       // Also save the name, department and year so the
       // dashboards can show them (empty string if not set).
       // The name can be updated from the student profile page.
-      sessionStorage.setItem(
-        "name",
-        getDemoUserName(matchedAccount.email, matchedAccount.name || "")
-      );
+      const displayName =
+        typeof getDemoUserName === "function"
+          ? getDemoUserName(matchedAccount.email, matchedAccount.name || "")
+          : (matchedAccount.name || "");
+
+      sessionStorage.setItem("name", displayName);
       sessionStorage.setItem("department", matchedAccount.department || "");
       sessionStorage.setItem("year", matchedAccount.year || "");
 

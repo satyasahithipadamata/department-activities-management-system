@@ -20,15 +20,19 @@ if (!savedRole || !savedEmail || savedRole !== pageRole) {
 } else {
   // Show the logged-in email under the welcome heading
   const emailElement = document.getElementById("welcome-email");
-  emailElement.textContent = savedEmail;
+  if (emailElement) {
+    emailElement.textContent = savedEmail;
+  }
 }
 
 // ---------- Logout ----------
 const logoutLink = document.getElementById("logout-link");
 
-logoutLink.addEventListener("click", function (event) {
-  event.preventDefault(); // stop the normal link jump
+if (logoutLink) {
+  logoutLink.addEventListener("click", function (event) {
+    event.preventDefault(); // stop the normal link jump
 
-  sessionStorage.clear(); // forget the login details
-  window.location.replace("login.html");
-});
+    sessionStorage.clear(); // forget the login details
+    window.location.replace("login.html");
+  });
+}
