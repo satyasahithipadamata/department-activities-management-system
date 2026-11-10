@@ -10,10 +10,16 @@ const studentForm = document.getElementById("student-form");
 
 // ---------- 1a. Demo accounts ----------
 // These are hardcoded for now and will be replaced by a real
-// backend later.
+// backend later. Each role has a LIST of accounts.
 const demoAccounts = {
-  professor: { email: "professor@svecw.edu.in", password: "123456" },
-  student: { email: "student@svecw.edu.in", password: "123456" },
+  professor: [
+    { email: "professor@svecw.edu.in", password: "123456" },
+  ],
+  student: [
+    { email: "student@svecw.edu.in", password: "123456" },
+    { email: "student2@svecw.edu.in", password: "123456" },
+    { email: "student3@svecw.edu.in", password: "123456" },
+  ],
 };
 
 // ---------- 2. Show / hide password (each card on its own) ----------
@@ -98,17 +104,22 @@ function validateForm(form) {
     isValid = false;
   }
 
-  // --- If the format is valid, check the demo account ---
+  // --- If the format is valid, check the demo accounts ---
   if (isValid) {
     const role = form.dataset.role; // "professor" or "student"
-    const account = demoAccounts[role];
+    const accounts = demoAccounts[role]; // the list for this card's role
 
-    // Each card accepts only its own role's account.
-    const emailMatches =
-      email.toLowerCase() === account.email.toLowerCase();
-    const passwordMatches = password === account.password;
+    // find() looks through the list for an account where both the
+    // email and the password match. Each card only searches its own
+    // role's list, so a student cannot log in on the professor card.
+    const matchedAccount = accounts.find(function (account) {
+      return (
+        email.toLowerCase() === account.email.toLowerCase() &&
+        password === account.password
+      );
+    });
 
-    if (emailMatches && passwordMatches) {
+    if (matchedAccount) {
       // Save the login details for the dashboard pages
       sessionStorage.setItem("role", role);
       sessionStorage.setItem("email", email);
