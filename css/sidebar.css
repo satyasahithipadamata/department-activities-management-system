@@ -1,0 +1,296 @@
+/* =========================================================
+   DAMS Dashboard - Shared colours and sidebar styles
+   All shades are defined once here as CSS variables.
+   ========================================================= */
+
+:root {
+  /* Lavender shades */
+  --lavender-light: #f3eeff;
+  --lavender: #e6e6fa;
+  --lavender-medium: #d9c8f5;
+  --deep-purple: #5b3e96;
+  --dark-purple: #3b2a66;
+
+  /* Green shades */
+  --green-light: #f2faf5;
+  --green-soft: #e3f2e8;
+  --green-medium: #bfe0cb;
+  --green: #4caf7a;
+  --green-hover: #3a9164;
+  --dark-green: #24543a;
+
+  /* Extra sidebar gradient shades (from the theme rules) */
+  --student-sidebar-start: #ede4fb;
+  --student-sidebar-end: #f6f0ff;
+}
+
+/* ---------- Basic reset ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Themes (set as a class on <body>) ---------- */
+/* Student: lavender theme */
+body.theme-student {
+  --page-bg: var(--lavender-light);
+  --sidebar-start: var(--student-sidebar-start);
+  --sidebar-end: var(--student-sidebar-end);
+  --active-bg: var(--lavender-medium);
+  --hover-bg: var(--lavender);
+  --theme-text: var(--dark-purple);
+  --sidebar-shadow: rgba(59, 42, 102, 0.1);
+  --card-shadow: rgba(59, 42, 102, 0.08);
+  --overlay-bg: rgba(59, 42, 102, 0.28);
+
+  background: var(--page-bg);
+  color: var(--theme-text);
+}
+
+/* Professor: green theme */
+body.theme-professor {
+  --page-bg: var(--green-light);
+  --sidebar-start: var(--green-soft);
+  --sidebar-end: var(--green-light);
+  --active-bg: var(--green-medium);
+  --hover-bg: var(--green-soft);
+  --theme-text: var(--dark-green);
+  --sidebar-shadow: rgba(36, 84, 58, 0.1);
+  --card-shadow: rgba(36, 84, 58, 0.08);
+  --overlay-bg: rgba(36, 84, 58, 0.28);
+
+  background: var(--page-bg);
+  color: var(--theme-text);
+}
+
+/* ---------- Fixed sidebar ---------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  padding: 28px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: linear-gradient(
+    180deg,
+    var(--sidebar-start),
+    var(--sidebar-end)
+  );
+  box-shadow: 4px 0 24px var(--sidebar-shadow);
+
+  /* Serif font for the menu */
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--theme-text);
+
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+/* ---------- 1. Logo area ---------- */
+.sidebar-logo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 34px;
+  padding: 0 8px;
+}
+
+.logo-flower {
+  width: 38px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+/* Tulip colours (lavender flower, green leaves) */
+.logo-petal {
+  fill: var(--lavender-medium);
+}
+
+.logo-petal-light {
+  fill: var(--lavender);
+}
+
+.logo-stem {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.logo-leaf {
+  fill: var(--green);
+}
+
+.logo-leaf-light {
+  fill: var(--green-medium);
+}
+
+.logo-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------- 2. Navigation links ---------- */
+.sidebar-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 999px;
+  color: var(--theme-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Small outline icons */
+.nav-link svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Smooth hover on links that are not active */
+.nav-link:hover:not(.active) {
+  background-color: var(--hover-bg);
+  transform: translateX(3px);
+}
+
+/* The current page */
+.nav-link.active {
+  background-color: var(--active-bg);
+  font-weight: 700;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Divider and Logout ---------- */
+.sidebar-divider {
+  position: relative;
+  z-index: 1;
+  height: 1px;
+  margin: 20px 8px;
+  background-color: var(--active-bg);
+}
+
+.logout-link {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 4. Decorative tulip (bottom corner) ---------- */
+.sidebar-decoration {
+  position: absolute;
+  right: -18px;
+  bottom: -12px;
+  width: 185px;
+  height: auto;
+  color: var(--theme-text);
+  opacity: 0.08;
+  pointer-events: none; /* never blocks clicks */
+  z-index: 0; /* stays behind the menu */
+}
+
+/* ---------- Mobile overlay behind the sidebar ---------- */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  z-index: 90;
+}
+
+/* ---------- Hamburger button (mobile only) ---------- */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 24px;
+  padding: 0;
+  color: #ffffff;
+  background: var(--green);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+  background: var(--green-hover);
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--green-hover);
+  outline-offset: 2px;
+}
+
+.menu-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ---------- Responsive: hide sidebar under 768px ---------- */
+@media (max-width: 767px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* js/sidebar.js adds this class to open the menu */
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  body.sidebar-open .sidebar-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}

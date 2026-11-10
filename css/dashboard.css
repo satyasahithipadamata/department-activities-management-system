@@ -1,0 +1,60 @@
+/* =========================================================
+   DAMS Dashboard - Main content area
+   The colour variables come from css/sidebar.css
+   ========================================================= */
+
+/* Leave room for the fixed 280px sidebar */
+.main-content {
+  margin-left: 280px;
+  min-height: 100vh;
+  padding: 56px clamp(24px, 5vw, 64px);
+}
+
+/* ---------- Welcome heading + email ---------- */
+.welcome {
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+
+.welcome h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  color: var(--theme-text);
+}
+
+.welcome-email {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--theme-text);
+  opacity: 0.75;
+}
+
+/* ---------- White placeholder card ---------- */
+.placeholder-card {
+  max-width: 760px;
+  min-height: 220px;
+  padding: 36px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--active-bg);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px var(--card-shadow);
+}
+
+.placeholder-card p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--theme-text);
+}
+
+/* ---------- Mobile: no space needed for the sidebar ---------- */
+@media (max-width: 767px) {
+  .main-content {
+    margin-left: 0;
+    padding: 24px 20px 40px;
+  }
+}

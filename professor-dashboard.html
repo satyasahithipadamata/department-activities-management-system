@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor Dashboard | Department Activities Management System</title>
+
+  <!-- Relative stylesheet links -->
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body class="theme-professor" data-role="professor">
+
+  <!-- ===== Fixed sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- 1. Logo area -->
+    <div class="sidebar-logo">
+      <svg class="logo-flower" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+        <path class="logo-petal" d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" />
+        <path class="logo-petal" d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" />
+        <path class="logo-petal-light" d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" />
+        <path class="logo-stem" d="M12 13v13" />
+        <path class="logo-leaf" d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" />
+        <path class="logo-leaf-light" d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" />
+      </svg>
+      <span class="logo-text">Department Activities<br />Management System</span>
+    </div>
+
+    <!-- 2. Navigation links -->
+    <nav class="sidebar-nav" aria-label="Professor navigation">
+      <!-- Dashboard is the current page -->
+      <a class="nav-link active" href="professor-dashboard.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <!-- These links will be connected later -->
+      <a class="nav-link" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M12 8v8M8 12h8" />
+        </svg>
+        <span>Post Event</span>
+      </a>
+
+      <a class="nav-link" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+        <span>Ongoing Events</span>
+      </a>
+
+      <a class="nav-link" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="5" y="4" width="14" height="17" rx="2" />
+          <path d="M9 4V3h6v1M9 11h6M9 15h4" />
+        </svg>
+        <span>Registrations</span>
+      </a>
+
+      <a class="nav-link" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
+        </svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- 3. Divider, then Logout -->
+    <div class="sidebar-divider"></div>
+
+    <a class="nav-link logout-link" id="logout-link" href="login.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="M16 17l5-5-5-5" />
+        <path d="M21 12H9" />
+      </svg>
+      <span>Logout</span>
+    </a>
+
+    <!-- 4. Soft decorative tulip behind the menu -->
+    <svg class="sidebar-decoration" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+      <path d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" fill="currentColor" opacity="0.6" />
+      <path d="M12 13v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="currentColor" />
+      <path d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor" opacity="0.7" />
+    </svg>
+  </aside>
+
+  <!-- Dark overlay used to close the sidebar on mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ===== Main content area ===== -->
+  <main class="main-content">
+
+    <!-- Hamburger button (shown only on small screens) -->
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="sidebar"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <!-- Welcome heading + logged-in email -->
+    <header class="welcome">
+      <h1>Welcome, Prof.</h1>
+      <p class="welcome-email" id="welcome-email"></p>
+    </header>
+
+    <!-- Simple placeholder card -->
+    <section class="placeholder-card">
+      <p>Your dashboard will appear here</p>
+    </section>
+  </main>
+
+  <!-- Relative script links -->
+  <script src="js/auth.js"></script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

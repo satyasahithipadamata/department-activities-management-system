@@ -1,12 +1,20 @@
 /* =========================================================
    DAMS Login Page - JavaScript
-   Validates both login forms and toggles password visibility.
-   No data is sent anywhere yet.
+   Validates both login forms, checks the demo accounts and
+   toggles password visibility.
    ========================================================= */
 
 // ---------- 1. Find the two forms on the page ----------
 const professorForm = document.getElementById("professor-form");
 const studentForm = document.getElementById("student-form");
+
+// ---------- 1a. Demo accounts ----------
+// These are hardcoded for now and will be replaced by a real
+// backend later.
+const demoAccounts = {
+  professor: { email: "professor@svecw.edu.in", password: "123456" },
+  student: { email: "student@svecw.edu.in", password: "123456" },
+};
 
 // ---------- 2. Show / hide password (each card on its own) ----------
 // Every toggle button has a data-target attribute holding the
@@ -55,10 +63,12 @@ function validateForm(form) {
   const passwordInput = form.querySelector(".password-input");
   const emailError = form.querySelector(".email-error");
   const passwordError = form.querySelector(".password-error");
+  const formError = form.querySelector(".form-error");
 
   // Start fresh on every submit
   clearError(emailInput, emailError);
   clearError(passwordInput, passwordError);
+  formError.textContent = "";
 
   let isValid = true;
 
@@ -88,12 +98,33 @@ function validateForm(form) {
     isValid = false;
   }
 
-  // --- If everything is valid, log the role and email ---
+  // --- If the format is valid, check the demo account ---
   if (isValid) {
     const role = form.dataset.role; // "professor" or "student"
+    const account = demoAccounts[role];
 
-    console.log("Role:", role);
-    console.log("Email:", email);
+    // Each card accepts only its own role's account.
+    const emailMatches =
+      email.toLowerCase() === account.email.toLowerCase();
+    const passwordMatches = password === account.password;
+
+    if (emailMatches && passwordMatches) {
+      // Save the login details for the dashboard pages
+      sessionStorage.setItem("role", role);
+      sessionStorage.setItem("email", email);
+
+      // Go to the dashboard for this role
+      const dashboard =
+        role === "professor"
+          ? "professor-dashboard.html"
+          : "student-dashboard.html";
+
+      window.location.href = dashboard;
+    } else {
+      // Same message for every failure so we do not reveal
+      // which part was wrong.
+      formError.textContent = "Invalid email or password";
+    }
   }
 }
 
@@ -119,5 +150,8 @@ allInputs.forEach(function (input) {
       : form.querySelector(".password-error");
 
     clearError(input, errorElement);
+
+    // Also hide the "Invalid email or password" message
+    form.querySelector(".form-error").textContent = "";
   });
 });

@@ -179,6 +179,17 @@ body {
   color: var(--red);
 }
 
+/* General login error shown at the top of a card */
+.form-error {
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+/* Hide the error area completely while it is empty */
+.form-error:empty {
+  display: none;
+}
+
 /* Red border on a field that failed validation */
 .field input.input-error {
   border-color: var(--red);

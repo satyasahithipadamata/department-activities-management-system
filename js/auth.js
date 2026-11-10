@@ -1,0 +1,31 @@
+/* =========================================================
+   DAMS Dashboard - Access protection
+   Checks that the user is logged in with the right role.
+   ========================================================= */
+
+// The page role is set with data-role="student" or
+// data-role="professor" on the <body> element.
+const pageRole = document.body.dataset.role;
+
+// Read the login details saved by js/login.js
+const savedRole = sessionStorage.getItem("role");
+const savedEmail = sessionStorage.getItem("email");
+
+if (!savedRole || !savedEmail || savedRole !== pageRole) {
+  // Nobody is logged in, or the role does not match this page
+  window.location.replace("login.html");
+} else {
+  // Show the logged-in email under the welcome heading
+  const emailElement = document.getElementById("welcome-email");
+  emailElement.textContent = savedEmail;
+}
+
+// ---------- Logout ----------
+const logoutLink = document.getElementById("logout-link");
+
+logoutLink.addEventListener("click", function (event) {
+  event.preventDefault(); // stop the normal link jump
+
+  sessionStorage.clear(); // forget the login details
+  window.location.replace("login.html");
+});
