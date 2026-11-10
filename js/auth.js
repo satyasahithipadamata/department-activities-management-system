@@ -3,8 +3,11 @@
    Checks that the user is logged in with the right role.
    ========================================================= */
 
-// The page role is set with data-role="student" or
-// data-role="professor" on the <body> element.
+// The page role is set with data-role="student",
+// data-role="professor" or data-role="admin" on the <body> element.
+// Each dashboard is only opened by the matching role:
+// student-dashboard.html, professor-dashboard.html
+// (shown to users as the Coordinator dashboard) and admin-dashboard.html.
 const pageRole = document.body.dataset.role;
 
 // Read the login details saved by js/login.js

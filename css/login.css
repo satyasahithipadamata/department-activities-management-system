@@ -73,7 +73,8 @@ body {
   justify-content: center;
   gap: 28px;
   width: 100%;
-  max-width: 760px;
+  /* Wide enough for three 340px cards side by side */
+  max-width: 1100px;
 }
 
 /* ---------- Individual login card ---------- */

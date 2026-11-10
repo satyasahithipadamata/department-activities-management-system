@@ -15,13 +15,15 @@
     <h1>Department Activities Management System</h1>
   </header>
 
-  <!-- ===== Login area: two cards side by side ===== -->
+  <!-- ===== Login area: three cards side by side ===== -->
   <main class="login-area">
     <div class="cards">
 
-      <!-- ----- Professor login card ----- -->
+      <!-- ----- Coordinator login card -----
+           The visible label says "Coordinator" but the internal
+           role key stays "professor" so existing files keep working. -->
       <form class="card" id="professor-form" data-role="professor" novalidate>
-        <h2>Professor Login</h2>
+        <h2>Coordinator Login</h2>
 
         <!-- General login error (shown at the top of this card) -->
         <p class="error form-error" id="professor-form-error" role="alert"></p>
@@ -122,6 +124,57 @@
 
         <!-- Register link (page not created yet) -->
         <p class="register-line">New student? <a href="register.html">Register</a></p>
+      </form>
+
+      <!-- ----- Admin login card ----- -->
+      <form class="card" id="admin-form" data-role="admin" novalidate>
+        <h2>Admin Login</h2>
+
+        <!-- General login error (shown at the top of this card) -->
+        <p class="error form-error" id="admin-form-error" role="alert"></p>
+
+        <!-- Email field -->
+        <div class="field">
+          <label for="admin-email">College Email</label>
+          <input
+            class="email-input"
+            type="email"
+            id="admin-email"
+            name="email"
+            placeholder="name@college.edu"
+            autocomplete="email"
+            aria-describedby="admin-email-error"
+          />
+          <!-- Error message for the email field -->
+          <p class="error email-error" id="admin-email-error" role="alert"></p>
+        </div>
+
+        <!-- Password field with a show/hide toggle -->
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <div class="password-wrap">
+            <input
+              class="password-input"
+              type="password"
+              id="admin-password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              aria-describedby="admin-password-error"
+            />
+            <button
+              class="toggle-password"
+              type="button"
+              data-target="admin-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+          <!-- Error message for the password field -->
+          <p class="error password-error" id="admin-password-error" role="alert"></p>
+        </div>
+
+        <button class="login-btn" type="submit">Login</button>
       </form>
 
     </div>

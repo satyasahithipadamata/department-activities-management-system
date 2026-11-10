@@ -1,30 +1,44 @@
 /* =========================================================
-   DAMS Dashboard - Professor cards
-   Fills the summary numbers and builds the "Your Events"
-   list from the shared dummy data.
+   DAMS Dashboard - Coordinator cards
+   Fills the summary numbers and builds the "My Activities"
+   list, showing only this coordinator's department.
    ========================================================= */
 
-const events = getEvents();
+// The logged-in coordinator's details (saved by js/login.js).
+const coordinator = {
+  email: sessionStorage.getItem("email") || "",
+  name: sessionStorage.getItem("name") || "",
+  department: sessionStorage.getItem("department") || "",
+};
+
+// ---------- Welcome message ----------
+document.getElementById("welcome-name").textContent =
+  "Welcome, " + (coordinator.name || "Coordinator") + "!";
+
+// ---------- Only the activities from this department ----------
+const activities = getActivities().filter(function (activity) {
+  return activity.department === coordinator.department;
+});
 
 // ---------- Small number cards ----------
-function countEvents(status) {
-  return events.filter(function (event) {
-    return event.status === status;
+function countActivities(status) {
+  return activities.filter(function (activity) {
+    return activity.status === status;
   }).length;
 }
 
 // Add up the registrations and the maximum places.
-const totalRegistrations = events.reduce(function (sum, event) {
-  return sum + event.registeredCount;
+const totalRegistrations = activities.reduce(function (sum, activity) {
+  return sum + getRegisteredCount(activity.id);
 }, 0);
 
-const totalMaxParticipants = events.reduce(function (sum, event) {
-  return sum + event.maxParticipants;
+const totalMaxParticipants = activities.reduce(function (sum, activity) {
+  return sum + activity.maxParticipants;
 }, 0);
 
-document.getElementById("stat-ongoing").textContent = countEvents("ongoing");
+document.getElementById("stat-ongoing").textContent = countActivities("ongoing");
 document.getElementById("stat-registrations").textContent = totalRegistrations;
-document.getElementById("stat-upcoming").textContent = countEvents("upcoming");
+document.getElementById("stat-upcoming").textContent = countActivities("upcoming");
 document.getElementById("stat-max-participants").textContent =
   totalMaxParticipants;
 
@@ -63,8 +77,24 @@ const calendarIcon = `
     <path d="M8 3v4M16 3v4M3 10h18" />
   </svg>`;
 
-// ---------- Build one event row ----------
-function createEventRow(event, index) {
+const tagIcon = `
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true" focusable="false">
+    <path d="M12 3l9 9-9 9-9-9V3h9z" />
+    <circle cx="7.5" cy="7.5" r="1" />
+  </svg>`;
+
+const pinIcon = `
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true" focusable="false">
+    <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </svg>`;
+
+// ---------- Build one activity row ----------
+function createActivityRow(activity, index) {
   const pictures = [laptopIcon, trophyIcon, bulbIcon];
   const thumbClasses = [
     "thumb-green-soft",
@@ -79,23 +109,33 @@ function createEventRow(event, index) {
       </div>
 
       <div class="row-info">
-        <h3 class="row-title">${event.title}</h3>
+        <h3 class="row-title">${activity.title}</h3>
+        <p class="row-meta">
+          ${tagIcon}
+          <span>${activity.type}</span>
+        </p>
         <p class="row-meta">
           ${calendarIcon}
-          <span>${event.date} &middot; ${event.time}</span>
+          <span>${formatDate(activity.date)} &middot; ${activity.time}</span>
         </p>
-        <p class="row-description">${event.description}</p>
+        <p class="row-meta">
+          ${pinIcon}
+          <span>${activity.venue}</span>
+        </p>
       </div>
 
       <div class="registration-box">
-        <span class="registration-number">${event.registeredCount}</span>
+        <span class="registration-number">
+          ${getRegisteredCount(activity.id)} / ${activity.maxParticipants}
+        </span>
         <span class="registration-label">Registrations</span>
       </div>
 
+      <!-- Details page not created yet -->
       <a class="btn-details" href="#">View Details</a>
     </article>`;
 }
 
-// ---------- Draw all six event rows ----------
+// ---------- Draw the activity rows ----------
 const eventList = document.getElementById("professor-event-list");
-eventList.innerHTML = events.map(createEventRow).join("");
+eventList.innerHTML = activities.map(createActivityRow).join("");

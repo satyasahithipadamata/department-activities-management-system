@@ -68,6 +68,22 @@ body.theme-professor {
   color: var(--theme-text);
 }
 
+/* Admin: lavender sidebar with green accents */
+body.theme-admin {
+  --page-bg: var(--lavender-light);
+  --sidebar-start: var(--lavender);
+  --sidebar-end: var(--lavender-light);
+  --active-bg: var(--green-medium);
+  --hover-bg: var(--green-soft);
+  --theme-text: var(--dark-purple);
+  --sidebar-shadow: rgba(59, 42, 102, 0.1);
+  --card-shadow: rgba(59, 42, 102, 0.08);
+  --overlay-bg: rgba(59, 42, 102, 0.28);
+
+  background: var(--page-bg);
+  color: var(--theme-text);
+}
+
 /* ---------- Fixed sidebar ---------- */
 .sidebar {
   position: fixed;

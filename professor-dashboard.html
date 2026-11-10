@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Professor Dashboard | Department Activities Management System</title>
+  <title>Coordinator Dashboard | Department Activities Management System</title>
 
   <!-- Relative stylesheet links -->
   <link rel="stylesheet" href="css/sidebar.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
 </head>
 
+<!-- The visible name is "Coordinator" but the role key and the
+     file name stay "professor" so the login logic keeps working. -->
 <body class="theme-professor" data-role="professor">
 
   <!-- ===== Fixed sidebar ===== -->
@@ -29,7 +31,7 @@
     </div>
 
     <!-- 2. Navigation links -->
-    <nav class="sidebar-nav" aria-label="Professor navigation">
+    <nav class="sidebar-nav" aria-label="Coordinator navigation">
       <!-- Dashboard is the current page -->
       <a class="nav-link active" href="professor-dashboard.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -47,7 +49,7 @@
           <rect x="3" y="3" width="18" height="18" rx="3" />
           <path d="M12 8v8M8 12h8" />
         </svg>
-        <span>Post Event</span>
+        <span>Post Activity</span>
       </a>
 
       <a class="nav-link" href="#">
@@ -55,7 +57,7 @@
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7v5l3 2" />
         </svg>
-        <span>Ongoing Events</span>
+        <span>My Activities</span>
       </a>
 
       <a class="nav-link" href="#">
@@ -120,14 +122,15 @@
 
     <!-- Welcome heading + logged-in email -->
     <header class="welcome">
-      <h1>Welcome, Prof.!</h1>
+      <!-- The coordinator's name is filled in by JavaScript -->
+      <h1 id="welcome-name">Welcome, Coordinator!</h1>
       <p class="welcome-subtitle">
-        Manage your events and track registrations.
+        Manage your activities and track registrations.
       </p>
       <p class="welcome-email" id="welcome-email"></p>
     </header>
 
-    <!-- ===== Professor dashboard cards ===== -->
+    <!-- ===== Coordinator dashboard cards ===== -->
     <section class="dashboard">
 
       <!-- Small summary cards (numbers are filled in by JavaScript) -->
@@ -143,7 +146,7 @@
           </span>
           <div class="stat-text">
             <span class="stat-number" id="stat-ongoing">0</span>
-            <span class="stat-label">Ongoing Events</span>
+            <span class="stat-label">Ongoing Activities</span>
           </div>
         </article>
 
@@ -173,7 +176,7 @@
           </span>
           <div class="stat-text">
             <span class="stat-number" id="stat-upcoming">0</span>
-            <span class="stat-label">Upcoming Event</span>
+            <span class="stat-label">Upcoming Activities</span>
           </div>
         </article>
 
@@ -193,10 +196,16 @@
         </article>
       </div>
 
-      <!-- Event rows (filled in by JavaScript) -->
-      <section class="event-section" aria-labelledby="your-events-heading">
+      <!-- Quick actions (pages not created yet) -->
+      <div class="quick-actions">
+        <a class="btn-action-primary" href="#">Post New Activity</a>
+        <a class="btn-action-secondary" href="#">View All Registrations</a>
+      </div>
+
+      <!-- Activity rows (filled in by JavaScript) -->
+      <section class="event-section" aria-labelledby="my-activities-heading">
         <div class="section-heading">
-          <h2 id="your-events-heading">Your Events</h2>
+          <h2 id="my-activities-heading">My Activities</h2>
           <a class="view-all" href="#">View All</a>
         </div>
 

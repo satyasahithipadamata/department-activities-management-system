@@ -1,91 +1,183 @@
 /* =========================================================
-   DAMS Dashboard - Shared dummy data
-   This file holds the sample events and the registration
-   helpers used by both dashboards.
+   DAMS Dashboard - Shared data
+   Sample departments, activities and registration helpers
+   used by all dashboards.
    ========================================================= */
 
-// The six sample events.
-const EVENTS = [
+// The five departments in the college.
+const DEPARTMENTS = [
+  "Computer Science",
+  "Information Technology",
+  "Electronics",
+  "Mechanical",
+  "Civil",
+];
+
+/* ---------- Sample activities ----------
+   Dates and deadlines use the YYYY-MM-DD shape so the browser
+   can compare them with today's date. */
+const ACTIVITIES = [
   {
     id: 1,
     title: "Tech Talk: Build Your Career",
-    category: "Technical",
-    date: "12 Nov 2026",
+    type: "Technical",
+    department: "Computer Science",
+    date: "2026-11-12",
     time: "10:00 AM",
+    venue: "Seminar Hall A",
     description:
       "Alumni share tips on interviews, internships and building a career in tech.",
+    registrationDeadline: "2026-11-08",
     maxParticipants: 150,
     registeredCount: 125,
+    eligibility: { departments: ["All"], years: [1, 2, 3, 4] },
     status: "ongoing",
+    postedBy: "Prof. Sharma",
   },
   {
     id: 2,
     title: "Hackathon 2026",
-    category: "Technical",
-    date: "14 Nov 2026",
+    type: "Technical",
+    department: "Computer Science",
+    date: "2026-11-14",
     time: "9:00 AM",
+    venue: "Innovation Lab",
     description:
       "A 24-hour coding challenge where teams build ideas for real problems.",
+    registrationDeadline: "2026-11-12",
     maxParticipants: 100,
     registeredCount: 100,
+    eligibility: {
+      departments: ["Computer Science", "Information Technology"],
+      years: [1, 2, 3, 4],
+    },
     status: "ongoing",
+    postedBy: "Prof. Sharma",
   },
   {
     id: 3,
-    title: "Innovation Fest",
-    category: "Workshop",
-    date: "18 Nov 2026",
+    title: "Paper Presentation: AI Trends",
+    type: "Academic",
+    department: "Information Technology",
+    date: "2026-11-18",
     time: "11:00 AM",
+    venue: "Seminar Hall B",
     description:
-      "Students showcase creative projects and learn from expert mentors.",
+      "Present your research on artificial intelligence and get feedback from faculty.",
+    registrationDeadline: "2026-11-16",
     maxParticipants: 60,
     registeredCount: 45,
+    eligibility: { departments: ["All"], years: [3, 4] },
     status: "ongoing",
+    postedBy: "Prof. Rao",
   },
   {
     id: 4,
     title: "Cultural Night",
-    category: "Cultural",
-    date: "25 Nov 2026",
+    type: "Cultural",
+    department: "Electronics",
+    date: "2026-11-25",
     time: "6:00 PM",
+    venue: "Open Air Theatre",
     description:
       "An evening of music, dance and drama performed by our students.",
+    registrationDeadline: "2026-11-20",
     maxParticipants: 120,
     registeredCount: 60,
+    eligibility: { departments: ["All"], years: [1, 2, 3, 4] },
     status: "upcoming",
+    postedBy: "Prof. Iyer",
   },
   {
     id: 5,
-    title: "Sports Meet",
-    category: "Sports",
-    date: "2 Dec 2026",
-    time: "8:30 AM",
+    title: "Robotics Workshop",
+    type: "Technical",
+    department: "Electronics",
+    date: "2026-11-27",
+    time: "2:00 PM",
+    venue: "Robotics Lab",
     description:
-      "A friendly day of athletics, team games and inter-department matches.",
-    maxParticipants: 100,
-    registeredCount: 40,
+      "Build and program a small line-following robot in one afternoon.",
+    registrationDeadline: "2026-11-24",
+    maxParticipants: 40,
+    registeredCount: 30,
+    eligibility: { departments: ["Electronics"], years: [1, 2, 3, 4] },
     status: "upcoming",
+    postedBy: "Prof. Iyer",
   },
   {
     id: 6,
-    title: "Web Design Workshop",
-    category: "Workshop",
-    date: "28 Oct 2026",
-    time: "2:00 PM",
+    title: "Sports Meet",
+    type: "Extracurricular",
+    department: "Mechanical",
+    date: "2026-12-02",
+    time: "8:30 AM",
+    venue: "College Ground",
     description:
-      "A hands-on session on HTML, CSS and simple page layouts.",
+      "A friendly day of athletics, team games and inter-department matches.",
+    registrationDeadline: "2026-11-28",
+    maxParticipants: 100,
+    registeredCount: 40,
+    eligibility: { departments: ["All"], years: [1, 2] },
+    status: "upcoming",
+    postedBy: "Prof. Kumar",
+  },
+  {
+    id: 7,
+    title: "Bridge Model Workshop",
+    type: "Academic",
+    department: "Civil",
+    date: "2026-10-28",
+    time: "2:00 PM",
+    venue: "Drawing Hall",
+    description:
+      "A hands-on session on building and testing small bridge models.",
+    registrationDeadline: "2026-10-25",
     maxParticipants: 40,
     registeredCount: 38,
+    eligibility: { departments: ["Civil"], years: [2, 3, 4] },
     status: "past",
+    postedBy: "Prof. Nair",
+  },
+  {
+    id: 8,
+    title: "Guest Lecture: Smart Cities",
+    type: "Academic",
+    department: "Civil",
+    date: "2026-11-30",
+    time: "10:30 AM",
+    venue: "Civil Seminar Hall",
+    description:
+      "An expert talk on planning and infrastructure for smart cities.",
+    registrationDeadline: "2026-11-26",
+    maxParticipants: 80,
+    registeredCount: 20,
+    eligibility: { departments: ["All"], years: [1, 2, 3, 4] },
+    status: "upcoming",
+    postedBy: "Prof. Nair",
   },
 ];
 
-// Registrations are saved in the browser so they survive a refresh.
+/* ---------- Registrations ----------
+   Saved in localStorage so they survive a refresh.
+   Each registration is { studentEmail, activityId }. */
 const REGISTRATION_KEY = "damsRegistrations";
 
-// Return the six sample events.
-function getEvents() {
-  return EVENTS;
+// Return the sample activities.
+function getActivities() {
+  return ACTIVITIES;
+}
+
+// Find one activity by its id.
+function getActivityById(id) {
+  return ACTIVITIES.find(function (activity) {
+    return activity.id === id;
+  });
+}
+
+// Return the department list.
+function getDepartments() {
+  return DEPARTMENTS;
 }
 
 // Read the whole registration list from localStorage.
@@ -97,7 +189,12 @@ function getAllRegistrations() {
   }
 
   try {
-    return JSON.parse(saved);
+    const list = JSON.parse(saved);
+
+    // Keep only records saved in the new { studentEmail, activityId } shape.
+    return list.filter(function (registration) {
+      return typeof registration.activityId === "number";
+    });
   } catch (error) {
     // If the saved text is broken, start with an empty list.
     return [];
@@ -118,21 +215,97 @@ function getRegistrationsForStudent(email) {
   });
 }
 
-// Register a student for an event.
-// Returns: "success", "already", "full" or "not-found".
-function registerForEvent(email, id) {
-  const event = getEvents().find(function (item) {
-    return item.id === id;
+// Get only the registrations for one activity id.
+function getRegistrationsForActivity(id) {
+  return getAllRegistrations().filter(function (registration) {
+    return registration.activityId === id;
   });
+}
 
-  if (!event) {
+/* The sample number plus the registrations saved in this browser,
+   so counts keep working after a refresh. */
+function getRegisteredCount(id) {
+  const activity = getActivityById(id);
+
+  if (!activity) {
+    return 0;
+  }
+
+  return activity.registeredCount + getRegistrationsForActivity(id).length;
+}
+
+// Turn "2026-11-12" into "12 Nov 2026" for display.
+function formatDate(iso) {
+  const months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+  const parts = iso.split("-");
+
+  return (
+    Number(parts[2]) + " " + months[Number(parts[1]) - 1] + " " + parts[0]
+  );
+}
+
+// True when the registration deadline is already over.
+function isDeadlinePassed(activity) {
+  return new Date(activity.registrationDeadline) < new Date();
+}
+
+/* Build the student object saved by js/login.js
+   (email, name, department and year). */
+function getCurrentStudent() {
+  return {
+    email: sessionStorage.getItem("email") || "",
+    name: sessionStorage.getItem("name") || "",
+    department: sessionStorage.getItem("department") || "",
+    year: Number(sessionStorage.getItem("year")) || 0,
+  };
+}
+
+/* Check a student against the activity's eligibility rules.
+   Returns { eligible: true/false, reason: "..." }. */
+function checkEligibility(student, activity) {
+  const rule = activity.eligibility;
+
+  // --- Department rule ---
+  const openToAllDepartments = rule.departments.indexOf("All") !== -1;
+
+  if (
+    !openToAllDepartments &&
+    rule.departments.indexOf(student.department) === -1
+  ) {
+    return {
+      eligible: false,
+      reason: "Open to " + rule.departments.join(", ") + " only",
+    };
+  }
+
+  // --- Year rule ---
+  if (rule.years.indexOf(student.year) === -1) {
+    return {
+      eligible: false,
+      reason: "Open to years " + rule.years.join(", ") + " only",
+    };
+  }
+
+  return { eligible: true, reason: "" };
+}
+
+/* Register a student for an activity.
+   Returns: "success", "already", "not-eligible", "full",
+   "closed" or "not-found". */
+function registerForActivity(email, id) {
+  const activity = getActivityById(id);
+
+  if (!activity) {
     return "not-found";
   }
 
   // Block the same student from registering twice.
   const alreadyRegistered = getRegistrationsForStudent(email).some(
     function (registration) {
-      return registration.eventId === id;
+      return registration.activityId === id;
     }
   );
 
@@ -140,14 +313,37 @@ function registerForEvent(email, id) {
     return "already";
   }
 
-  // Block registration when the event is full.
-  if (event.registeredCount >= event.maxParticipants) {
+  // Block students who do not meet the eligibility rules.
+  const check = checkEligibility(getCurrentStudent(), activity);
+
+  if (!check.eligible) {
+    return "not-eligible";
+  }
+
+  // Block registration when the activity is full.
+  if (getRegisteredCount(id) >= activity.maxParticipants) {
     return "full";
   }
 
+  // Block registration after the deadline has passed.
+  if (isDeadlinePassed(activity)) {
+    return "closed";
+  }
+
   const list = getAllRegistrations();
-  list.push({ studentEmail: email, eventId: id });
+  list.push({ studentEmail: email, activityId: id });
   saveRegistrations(list);
 
   return "success";
+}
+
+// Remove one registration (used later by a "cancel" page).
+function cancelRegistration(email, id) {
+  const list = getAllRegistrations().filter(function (registration) {
+    const sameEmail =
+      registration.studentEmail.toLowerCase() === email.toLowerCase();
+    return !(sameEmail && registration.activityId === id);
+  });
+
+  saveRegistrations(list);
 }

@@ -1,24 +1,56 @@
 /* =========================================================
    DAMS Login Page - JavaScript
-   Validates both login forms, checks the demo accounts and
+   Validates the login forms, checks the demo accounts and
    toggles password visibility.
    ========================================================= */
 
-// ---------- 1. Find the two forms on the page ----------
+// ---------- 1. Find the three forms on the page ----------
 const professorForm = document.getElementById("professor-form");
 const studentForm = document.getElementById("student-form");
+const adminForm = document.getElementById("admin-form");
 
 // ---------- 1a. Demo accounts ----------
 // These are hardcoded for now and will be replaced by a real
 // backend later. Each role has a LIST of accounts.
+// Note: the role key "professor" is shown to users as "Coordinator".
 const demoAccounts = {
   professor: [
-    { email: "professor@svecw.edu.in", password: "123456" },
+    {
+      email: "professor@svecw.edu.in",
+      password: "123456",
+      name: "Prof. Sharma",
+      department: "Computer Science",
+    },
   ],
   student: [
-    { email: "student@svecw.edu.in", password: "123456" },
-    { email: "student2@svecw.edu.in", password: "123456" },
-    { email: "student3@svecw.edu.in", password: "123456" },
+    {
+      email: "student@svecw.edu.in",
+      password: "123456",
+      name: "Ananya",
+      department: "Computer Science",
+      year: 3,
+    },
+    {
+      email: "student2@svecw.edu.in",
+      password: "123456",
+      name: "Ravi",
+      department: "Electronics",
+      year: 2,
+    },
+    {
+      email: "student3@svecw.edu.in",
+      password: "123456",
+      name: "Meera",
+      department: "Mechanical",
+      year: 4,
+    },
+  ],
+  admin: [
+    {
+      email: "admin@svecw.edu.in",
+      password: "123456",
+      name: "Admin",
+    },
   ],
 };
 
@@ -106,7 +138,7 @@ function validateForm(form) {
 
   // --- If the format is valid, check the demo accounts ---
   if (isValid) {
-    const role = form.dataset.role; // "professor" or "student"
+    const role = form.dataset.role; // "professor", "student" or "admin"
     const accounts = demoAccounts[role]; // the list for this card's role
 
     // find() looks through the list for an account where both the
@@ -124,13 +156,20 @@ function validateForm(form) {
       sessionStorage.setItem("role", role);
       sessionStorage.setItem("email", email);
 
-      // Go to the dashboard for this role
-      const dashboard =
-        role === "professor"
-          ? "professor-dashboard.html"
-          : "student-dashboard.html";
+      // Also save the name, department and year so the
+      // dashboards can show them (empty string if not set).
+      sessionStorage.setItem("name", matchedAccount.name || "");
+      sessionStorage.setItem("department", matchedAccount.department || "");
+      sessionStorage.setItem("year", matchedAccount.year || "");
 
-      window.location.href = dashboard;
+      // Go to the dashboard for this role
+      const dashboards = {
+        professor: "professor-dashboard.html",
+        student: "student-dashboard.html",
+        admin: "admin-dashboard.html",
+      };
+
+      window.location.href = dashboards[role];
     } else {
       // Same message for every failure so we do not reveal
       // which part was wrong.
@@ -139,9 +178,9 @@ function validateForm(form) {
   }
 }
 
-// ---------- 5. Handle submit for both forms ----------
-// One function works for both cards because each form stores its
-// role in a data-role attribute ("professor" or "student").
+// ---------- 5. Handle submit for all three forms ----------
+// One function works for all cards because each form stores its
+// role in a data-role attribute ("professor", "student" or "admin").
 function handleSubmit(event) {
   event.preventDefault(); // stop the page from reloading
   validateForm(event.currentTarget);
@@ -149,6 +188,7 @@ function handleSubmit(event) {
 
 professorForm.addEventListener("submit", handleSubmit);
 studentForm.addEventListener("submit", handleSubmit);
+adminForm.addEventListener("submit", handleSubmit);
 
 // ---------- 6. Clear an error as soon as the user types again ----------
 const allInputs = document.querySelectorAll(".email-input, .password-input");

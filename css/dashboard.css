@@ -130,6 +130,56 @@
 }
 
 /* =========================================================
+   Quick action buttons (coordinator dashboard)
+   ========================================================= */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* Green "Post New Activity" button */
+.btn-action-primary {
+  padding: 11px 20px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--green);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-action-primary:hover {
+  background: var(--green-hover);
+  transform: translateY(-1px);
+}
+
+.btn-action-primary:focus-visible,
+.btn-action-secondary:focus-visible {
+  outline: 2px solid var(--green-hover);
+  outline-offset: 2px;
+}
+
+/* Soft green "View All Registrations" button */
+.btn-action-secondary {
+  padding: 11px 20px;
+  color: var(--theme-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--green-soft);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-action-secondary:hover {
+  background: var(--green-medium);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
    Section heading ("Ongoing Events" / "Your Events")
    ========================================================= */
 .event-section {
@@ -297,6 +347,26 @@
   background: var(--lavender-medium);
 }
 
+/* Not eligible: soft lavender */
+.btn-register.is-not-eligible {
+  color: var(--dark-purple);
+  background: var(--lavender);
+}
+
+/* Registration closed: soft lavender */
+.btn-register.is-closed {
+  color: var(--dark-purple);
+  background: var(--lavender-medium);
+}
+
+/* Small reason text under a disabled button */
+.eligibility-note {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  text-align: center;
+  opacity: 0.75;
+}
+
 /* =========================================================
    Professor event rows
    ========================================================= */
@@ -436,6 +506,43 @@
 .btn-details:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
+}
+
+/* =========================================================
+   Admin dashboard table
+   ========================================================= */
+.table-scroll {
+  overflow-x: auto; /* allows scrolling on small screens */
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--active-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+.activity-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  background: var(--active-bg);
+}
+
+.activity-table td {
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  border-top: 1px solid var(--active-bg);
+}
+
+/* Green accent when a row is hovered */
+.activity-table tbody tr:hover {
+  background: var(--green-soft);
 }
 
 /* =========================================================
