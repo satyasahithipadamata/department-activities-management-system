@@ -33,7 +33,7 @@
     <!-- 2. Navigation links -->
     <nav class="sidebar-nav" aria-label="Coordinator navigation">
       <!-- Dashboard is the current page -->
-      <a class="nav-link active" href="professor-dashboard.html">
+      <a class="nav-link active" href="professor-dashboard.html" aria-current="page">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="3" width="7" height="7" rx="1.5" />
           <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -43,8 +43,8 @@
         <span>Dashboard</span>
       </a>
 
-      <!-- These links will be connected later -->
-      <a class="nav-link" href="#">
+      <!-- Post Activity -->
+      <a class="nav-link" href="professor-post-activity.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="3" width="18" height="18" rx="3" />
           <path d="M12 8v8M8 12h8" />
@@ -52,7 +52,7 @@
         <span>Post Activity</span>
       </a>
 
-      <a class="nav-link" href="#">
+      <a class="nav-link" href="professor-activities.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7v5l3 2" />
@@ -60,7 +60,7 @@
         <span>My Activities</span>
       </a>
 
-      <a class="nav-link" href="#">
+      <a class="nav-link" href="professor-registrations.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="5" y="4" width="14" height="17" rx="2" />
           <path d="M9 4V3h6v1M9 11h6M9 15h4" />
@@ -68,7 +68,7 @@
         <span>Registrations</span>
       </a>
 
-      <a class="nav-link" href="#">
+      <a class="nav-link" href="professor-profile.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
@@ -134,7 +134,21 @@
     <section class="dashboard">
 
       <!-- Small summary cards (numbers are filled in by JavaScript) -->
-      <div class="stat-grid">
+      <div class="stat-grid stat-grid-five">
+        <article class="stat-card">
+          <span class="stat-icon tint-lavender" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <div class="stat-text">
+            <span class="stat-number" id="stat-upcoming">0</span>
+            <span class="stat-label">Upcoming</span>
+          </div>
+        </article>
+
         <article class="stat-card">
           <span class="stat-icon tint-green-soft" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -146,7 +160,21 @@
           </span>
           <div class="stat-text">
             <span class="stat-number" id="stat-open">0</span>
-            <span class="stat-label">Open Activities</span>
+            <span class="stat-label">Open</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon tint-lavender-medium" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <path d="M8 9h8M8 13h5" />
+            </svg>
+          </span>
+          <div class="stat-text">
+            <span class="stat-number" id="stat-closed">0</span>
+            <span class="stat-label">Closed</span>
           </div>
         </article>
 
@@ -154,15 +182,12 @@
           <span class="stat-icon tint-green-medium" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="8" r="3" />
-              <path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" />
-              <circle cx="17" cy="9" r="2.5" />
-              <path d="M15 20c0-2.4 1.6-4 3.5-4S22 17.6 22 20" />
+              <path d="M20 6L9 17l-5-5" />
             </svg>
           </span>
           <div class="stat-text">
-            <span class="stat-number" id="stat-registrations">0</span>
-            <span class="stat-label">Total Registrations</span>
+            <span class="stat-number" id="stat-completed">0</span>
+            <span class="stat-label">Completed</span>
           </div>
         </article>
 
@@ -171,45 +196,35 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" />
+              <path d="M9 9l6 6M15 9l-6 6" />
             </svg>
           </span>
           <div class="stat-text">
-            <span class="stat-number" id="stat-upcoming">0</span>
-            <span class="stat-label">Upcoming Activities</span>
-          </div>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-icon tint-lavender-medium" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9.5" cy="7" r="4" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.8M16 3.2a4 4 0 0 1 0 7.6" />
-            </svg>
-          </span>
-          <div class="stat-text">
-            <span class="stat-number" id="stat-max-participants">0</span>
-            <span class="stat-label">Max Participants</span>
+            <span class="stat-number" id="stat-cancelled">0</span>
+            <span class="stat-label">Cancelled</span>
           </div>
         </article>
       </div>
 
-      <!-- Quick actions (pages not created yet) -->
+      <!-- Quick actions -->
       <div class="quick-actions">
-        <a class="btn-action-primary" href="#">Post New Activity</a>
-        <a class="btn-action-secondary" href="#">View All Registrations</a>
+        <a class="btn-action-primary" href="professor-post-activity.html">Post New Activity</a>
+        <a class="btn-action-secondary" href="professor-registrations.html">View All Registrations</a>
       </div>
 
       <!-- Activity rows (filled in by JavaScript) -->
       <section class="event-section" aria-labelledby="my-activities-heading">
         <div class="section-heading">
           <h2 id="my-activities-heading">My Activities</h2>
-          <a class="view-all" href="#">View All</a>
+          <a class="view-all" href="professor-activities.html">View All</a>
         </div>
 
         <div class="event-list" id="professor-event-list"></div>
+
+        <p class="empty-state" id="professor-empty" hidden>
+          No activities yet.
+          <a class="view-all" href="professor-post-activity.html">Post an activity</a>
+        </p>
       </section>
     </section>
   </main>

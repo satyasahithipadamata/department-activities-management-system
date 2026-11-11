@@ -145,10 +145,37 @@ function getRegisterButtonConfig(activity) {
     };
   }
 
-  if (result.state === "not-eligible") {
+  if (result.state === "cancelled") {
     return {
-      text: "Not eligible",
-      className: "btn-register is-not-eligible",
+      text: "Cancelled",
+      className: "btn-register is-cancelled",
+      disabled: true,
+      note: result.reason,
+    };
+  }
+
+  if (result.state === "completed") {
+    return {
+      text: "Completed",
+      className: "btn-register is-completed",
+      disabled: true,
+      note: result.reason,
+    };
+  }
+
+  if (result.state === "upcoming") {
+    return {
+      text: "Opens on " + formatDate(activity.registrationStart),
+      className: "btn-register is-upcoming",
+      disabled: true,
+      note: result.reason,
+    };
+  }
+
+  if (result.state === "closed") {
+    return {
+      text: "Closed",
+      className: "btn-register is-closed",
       disabled: true,
       note: result.reason,
     };
@@ -159,16 +186,16 @@ function getRegisterButtonConfig(activity) {
       text: "Full",
       className: "btn-register is-full",
       disabled: true,
-      note: "All seats are taken.",
+      note: result.reason,
     };
   }
 
-  if (result.state === "closed") {
+  if (result.state === "not-eligible") {
     return {
-      text: "Closed",
-      className: "btn-register is-closed",
+      text: "Not eligible",
+      className: "btn-register is-not-eligible",
       disabled: true,
-      note: "The registration deadline has passed.",
+      note: result.reason,
     };
   }
 
@@ -262,6 +289,22 @@ function createActivityCard(activity, index) {
 }
 
 // ---------- Filtering ----------
+// The filter dropdown still uses the old three words, so map the
+// calculated status onto them without reading activity.status.
+function getFilterStatus(activity) {
+  const status = getActivityStatus(activity);
+
+  if (status === ACTIVITY_STATUS.OPEN) {
+    return "ongoing";
+  }
+
+  if (status === ACTIVITY_STATUS.UPCOMING) {
+    return "upcoming";
+  }
+
+  return "past";
+}
+
 function getFilteredActivities() {
   const search = searchInput.value.trim().toLowerCase();
   const department = departmentFilter.value;
@@ -283,7 +326,8 @@ function getFilteredActivities() {
       const matchesDepartment =
         department === "all" || activity.department === department;
       const matchesType = type === "all" || activity.type === type;
-      const matchesStatus = status === "all" || activity.status === status;
+      const matchesStatus =
+        status === "all" || getFilterStatus(activity) === status;
 
       return (
         matchesSearch && matchesDepartment && matchesType && matchesStatus
@@ -291,9 +335,11 @@ function getFilteredActivities() {
     })
     .sort(function (a, b) {
       const order = { ongoing: 0, upcoming: 1, past: 2 };
+      const aStatus = getFilterStatus(a);
+      const bStatus = getFilterStatus(b);
       const statusDifference =
-        (order[a.status] === undefined ? 3 : order[a.status]) -
-        (order[b.status] === undefined ? 3 : order[b.status]);
+        (order[aStatus] === undefined ? 3 : order[aStatus]) -
+        (order[bStatus] === undefined ? 3 : order[bStatus]);
 
       if (statusDifference !== 0) {
         return statusDifference;
@@ -331,8 +377,8 @@ function renderCards() {
 function populateFilters() {
   getDepartments().forEach(function (department) {
     const option = document.createElement("option");
-    option.value = department;
-    option.textContent = getDepartmentLabel(department);
+    option.value = department.code;
+    option.textContent = getDepartmentLabel(department.code);
     departmentFilter.appendChild(option);
   });
 
@@ -413,7 +459,7 @@ function handleRegister(activityId) {
 
   const result = registerForActivity(studentEmail, activityId);
 
-  if (result === "success") {
+  if (result.ok) {
     showToast(
       "Registered for " + activity.title + " successfully.",
       "success"
@@ -427,15 +473,10 @@ function handleRegister(activityId) {
     return;
   }
 
-  const messages = {
-    already: "You are already registered for this activity.",
-    "not-eligible": "You are not eligible for this activity.",
-    full: "This activity is full.",
-    closed: "Registration for this activity is closed.",
-    "not-found": "Activity not found.",
-  };
-
-  showToast(messages[result] || "Could not register. Please try again.", "error");
+  showToast(
+    result.message || "Could not register. Please try again.",
+    "error"
+  );
   renderCards();
 
   if (activeModalActivityId === activityId) {

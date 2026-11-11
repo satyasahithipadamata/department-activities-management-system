@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | Department Activities Management System</title>
+
+  <!-- Relative stylesheet links -->
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<!-- The visible name is "Coordinator" but the role key and the
+     file name stay "professor" so the login logic keeps working. -->
+<body class="theme-professor" data-role="professor">
+
+  <!-- ===== Fixed sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- 1. Logo area -->
+    <div class="sidebar-logo">
+      <svg class="logo-flower" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+        <path class="logo-petal" d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" />
+        <path class="logo-petal" d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" />
+        <path class="logo-petal-light" d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" />
+        <path class="logo-stem" d="M12 13v13" />
+        <path class="logo-leaf" d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" />
+        <path class="logo-leaf-light" d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" />
+      </svg>
+      <span class="logo-text">Department Activities<br />Management System</span>
+    </div>
+
+    <!-- 2. Navigation links -->
+    <nav class="sidebar-nav" aria-label="Coordinator navigation">
+      <a class="nav-link" href="professor-dashboard.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="nav-link" href="professor-post-activity.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M12 8v8M8 12h8" />
+        </svg>
+        <span>Post Activity</span>
+      </a>
+
+      <a class="nav-link" href="professor-activities.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+        <span>My Activities</span>
+      </a>
+
+      <a class="nav-link" href="professor-registrations.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="5" y="4" width="14" height="17" rx="2" />
+          <path d="M9 4V3h6v1M9 11h6M9 15h4" />
+        </svg>
+        <span>Registrations</span>
+      </a>
+
+      <!-- This page is current -->
+      <a class="nav-link active" href="professor-profile.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
+        </svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- 3. Divider, then Logout -->
+    <div class="sidebar-divider"></div>
+
+    <a class="nav-link logout-link" id="logout-link" href="login.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="M16 17l5-5-5-5" />
+        <path d="M21 12H9" />
+      </svg>
+      <span>Logout</span>
+    </a>
+
+    <!-- 4. Soft decorative tulip behind the menu -->
+    <svg class="sidebar-decoration" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+      <path d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" fill="currentColor" opacity="0.6" />
+      <path d="M12 13v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="currentColor" />
+      <path d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor" opacity="0.7" />
+    </svg>
+  </aside>
+
+  <!-- Dark overlay used to close the sidebar on mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ===== Main content area ===== -->
+  <main class="main-content">
+
+    <!-- Hamburger button (shown only on small screens) -->
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="sidebar"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <!-- Page heading + logged-in email -->
+    <header class="welcome">
+      <h1>My Profile</h1>
+      <p class="welcome-subtitle">
+        View your coordinator details, update your name and manage your
+        password.
+      </p>
+      <p class="welcome-email" id="welcome-email"></p>
+    </header>
+
+    <section class="dashboard">
+      <div class="profile-layout">
+
+        <!-- Profile details card -->
+        <article class="profile-card" aria-labelledby="profile-name">
+          <div class="profile-header">
+            <div class="avatar" id="profile-avatar" aria-hidden="true">PS</div>
+            <div>
+              <h2 id="profile-name">Coordinator</h2>
+              <p class="profile-role" id="profile-role">Coordinator</p>
+            </div>
+          </div>
+
+          <dl class="profile-list">
+            <div>
+              <dt>Email</dt>
+              <dd id="profile-email"></dd>
+            </div>
+            <div>
+              <dt>Department</dt>
+              <dd id="profile-department"></dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd id="profile-role-value">Coordinator</dd>
+            </div>
+            <div>
+              <dt>Activities posted</dt>
+              <dd id="profile-activity-count">0</dd>
+            </div>
+            <div>
+              <dt>Total registrations received</dt>
+              <dd id="profile-registration-count">0</dd>
+            </div>
+          </dl>
+
+          <div class="profile-actions">
+            <button class="btn-action-primary" id="edit-name-btn" type="button">
+              Edit name
+            </button>
+          </div>
+
+          <!-- Name-only edit form -->
+          <form class="name-form" id="name-form" novalidate hidden>
+            <div class="form-field">
+              <label for="name-input">Full name</label>
+              <input
+                type="text"
+                id="name-input"
+                name="name"
+                autocomplete="name"
+                aria-describedby="name-error"
+              />
+              <p class="field-error" id="name-error" role="alert"></p>
+            </div>
+            <div class="form-actions">
+              <button class="btn-action-primary" type="submit">Save name</button>
+              <button class="btn-action-secondary" id="cancel-name-btn" type="button">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Change password card -->
+        <article class="form-card" aria-labelledby="password-heading">
+          <h2 id="password-heading">Change password</h2>
+          <!-- Demo-only: this form will be replaced by a Flask API call. -->
+          <p class="form-hint">
+            Demo only: this form is saved in the browser and will be replaced
+            by a real backend (Flask + MySQL).
+          </p>
+
+          <form id="password-form" novalidate>
+            <div class="form-field">
+              <label for="current-password">Current password</label>
+              <input
+                type="password"
+                id="current-password"
+                name="current-password"
+                autocomplete="current-password"
+                aria-describedby="current-password-error"
+              />
+              <p class="field-error" id="current-password-error" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="new-password">New password</label>
+              <input
+                type="password"
+                id="new-password"
+                name="new-password"
+                autocomplete="new-password"
+                aria-describedby="new-password-error"
+              />
+              <p class="field-error" id="new-password-error" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="confirm-password">Confirm new password</label>
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirm-password"
+                autocomplete="new-password"
+                aria-describedby="confirm-password-error"
+              />
+              <p class="field-error" id="confirm-password-error" role="alert"></p>
+            </div>
+
+            <button class="btn-action-primary" type="submit">Update password</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Relative script links -->
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <!-- admin-ui.js provides the shared toasts used on every page -->
+  <script src="js/admin-ui.js"></script>
+  <script src="js/professor-profile.js"></script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

@@ -6,32 +6,80 @@
    real backend (Flask + MySQL) later.
    ========================================================= */
 
-// The seven departments in the college.
-const DEPARTMENTS = [
-  "Computer Science",
-  "Artificial Intelligence",
-  "Information Technology",
-  "Electronics",
-  "Electrical & Electronics",
-  "Civil",
-  "Mechanical",
+// ---------- Storage keys ----------
+const DEPARTMENT_KEY = "damsDepartments";
+const ACTIVITY_KEY = "damsActivities";
+const USER_KEY = "damsUsers";
+const REGISTRATION_KEY = "damsRegistrations";
+
+/* =========================================================
+   Activity statuses
+   The status is calculated from the dates and the number of
+   registrations, so it is always correct after a refresh.
+   ========================================================= */
+const ACTIVITY_STATUS = Object.freeze({
+  UPCOMING: "UPCOMING",
+  OPEN: "OPEN",
+  CLOSED: "CLOSED",
+  COMPLETED: "COMPLETED",
+  CANCELLED: "CANCELLED",
+});
+
+// Friendly labels for the status codes.
+const STATUS_LABELS = Object.freeze({
+  UPCOMING: "Upcoming",
+  OPEN: "Open",
+  CLOSED: "Closed",
+  COMPLETED: "Completed",
+  CANCELLED: "Cancelled",
+});
+
+// Small coloured badge for an activity status.
+function statusBadge(status) {
+  const key = String(status || "").toUpperCase();
+  const label = STATUS_LABELS[key] || status || "";
+  return (
+    '<span class="status-badge badge-' + key.toLowerCase() + '">' +
+    label + "</span>"
+  );
+}
+
+/* =========================================================
+   Seed data - used only on the very first visit, or when
+   the saved data is broken. Deleting items in the admin
+   pages is kept, because an empty saved list is valid.
+   ========================================================= */
+
+// The seven college departments. "code" is the short name
+// used by users, activities and eligibility rules.
+const SEED_DEPARTMENTS = [
+  { name: "Computer Science and Engineering", code: "CSE" },
+  { name: "Artificial Intelligence", code: "AI" },
+  { name: "Information Technology", code: "IT" },
+  { name: "Electronics and Communication Engineering", code: "ECE" },
+  { name: "Electrical and Electronics Engineering", code: "EEE" },
+  { name: "Civil Engineering", code: "Civil" },
+  { name: "Mechanical Engineering", code: "Mechanical" },
 ];
 
-// Short labels used on the student pages, e.g. "Computer Science (CSE)".
-const DEPARTMENT_SHORT_NAMES = {
-  "Computer Science": "CSE",
-  "Artificial Intelligence": "AI",
-  "Information Technology": "IT",
-  "Electronics": "ECE",
-  "Electrical & Electronics": "EEE",
-  "Civil": "Civil",
-  "Mechanical": "Mechanical",
-};
+// Demo users (password "123456" for all).
+// The role key "professor" is shown to users as "Coordinator".
+const SEED_USERS = [
+  { name: "Prof. Sharma", email: "professor@svecw.edu.in", password: "123456",
+    role: "professor", department: "CSE", year: "", status: "active" },
+  { name: "Ananya", email: "student@svecw.edu.in", password: "123456",
+    role: "student", department: "CSE", year: 3, status: "active" },
+  { name: "Ravi", email: "student2@svecw.edu.in", password: "123456",
+    role: "student", department: "ECE", year: 2, status: "active" },
+  { name: "Meera", email: "student3@svecw.edu.in", password: "123456",
+    role: "student", department: "Mechanical", year: 4, status: "active" },
+  { name: "Admin", email: "admin@svecw.edu.in", password: "123456",
+    role: "admin", department: "", year: "", status: "active" },
+];
 
-/* ---------- Sample activities ----------
-   Dates and deadlines use the YYYY-MM-DD shape so the browser
-   can compare them with today's date. */
-const ACTIVITIES = [
+/* Sample activities. Dates and deadlines use the YYYY-MM-DD
+   shape so the browser can compare them with today's date. */
+const SEED_ACTIVITIES = [
   {
     id: 1,
     title: "Tech Talk: Build Your Career",
@@ -338,77 +386,6 @@ const ACTIVITIES = [
     cancelled: false,
     postedBy: "Prof. Nair",
   },
-  {
-    id: 9,
-    title: "AI for Everyone: Hands-on Workshop",
-    type: "Workshop",
-    department: "Artificial Intelligence",
-    date: "2026-11-20",
-    time: "3:00 PM",
-    venue: "AI Lab",
-    description:
-      "A beginner-friendly workshop where you build a small image classifier and learn how AI models are trained.",
-    registrationDeadline: "2026-11-17",
-    maxParticipants: 50,
-    registeredCount: 18,
-    eligibility: { departments: ["All"], years: [1, 2, 3, 4] },
-    status: "upcoming",
-    postedBy: "Prof. Menon",
-  },
-  {
-    id: 10,
-    title: "Smart Grid & Power Systems Seminar",
-    type: "Technical",
-    department: "Electrical & Electronics",
-    date: "2026-11-22",
-    time: "11:00 AM",
-    venue: "EEE Seminar Hall",
-    description:
-      "Explore smart grids, renewable energy integration and the future of electrical power systems.",
-    registrationDeadline: "2026-11-19",
-    maxParticipants: 60,
-    registeredCount: 25,
-    eligibility: {
-      departments: ["Electrical & Electronics"],
-      years: [2, 3, 4],
-    },
-    status: "upcoming",
-    postedBy: "Prof. Reddy",
-  },
-  {
-    id: 11,
-    title: "Inter-Department Cricket Tournament",
-    type: "Sports",
-    department: "Mechanical",
-    date: "2026-12-05",
-    time: "9:00 AM",
-    venue: "College Ground",
-    description:
-      "Cheer for your department or join a team for a friendly cricket tournament across all years.",
-    registrationDeadline: "2026-12-01",
-    maxParticipants: 80,
-    registeredCount: 32,
-    eligibility: { departments: ["All"], years: [1, 2, 3, 4] },
-    status: "upcoming",
-    postedBy: "Prof. Kumar",
-  },
-  {
-    id: 12,
-    title: "Photography Contest: Campus Life",
-    type: "Cultural",
-    department: "Artificial Intelligence",
-    date: "2026-10-18",
-    time: "10:00 AM",
-    venue: "Media Room",
-    description:
-      "A campus-wide photography contest celebrating student life, friendships and creativity.",
-    registrationDeadline: "2026-10-14",
-    maxParticipants: 50,
-    registeredCount: 42,
-    eligibility: { departments: ["All"], years: [1, 2, 3, 4] },
-    status: "past",
-    postedBy: "Prof. Menon",
-  },
 ];
 
 /* =========================================================
@@ -560,11 +537,15 @@ function updateDepartment(code, newName, newCode) {
       activity.department = cleanCode;
     }
 
-    activity.eligibility.departments = activity.eligibility.departments.map(
-      function (name) {
-        return name === code ? cleanCode : name;
-      }
-    );
+    if (
+      activity.eligibility &&
+      Array.isArray(activity.eligibility.departments)
+    ) {
+      activity.eligibility.departments =
+        activity.eligibility.departments.map(function (name) {
+          return name === code ? cleanCode : name;
+        });
+    }
   });
   writeStore(ACTIVITY_KEY, activities);
 
@@ -698,6 +679,60 @@ function updateUser(email, changes) {
   return { ok: true };
 }
 
+/* Update just the display name of the logged-in user and keep
+   the session copy in sync, so every page shows the new name. */
+function updateUserName(email, newName) {
+  const cleanName = String(newName || "").trim().replace(/\s+/g, " ");
+
+  if (!cleanName) {
+    return { ok: false, error: "Please enter your name." };
+  }
+
+  if (cleanName.length > 60) {
+    return {
+      ok: false,
+      error: "Your name must be 60 characters or fewer.",
+    };
+  }
+
+  const users = getUsers();
+  const user = users.find(function (item) {
+    return item.email.toLowerCase() === String(email || "").toLowerCase();
+  });
+
+  if (!user) {
+    return { ok: false, error: "User not found." };
+  }
+
+  user.name = cleanName;
+  writeStore(USER_KEY, users);
+  sessionStorage.setItem("name", cleanName);
+
+  return { ok: true };
+}
+
+/* Change a user's password after checking the current one.
+   Returns "success", "wrong-password" or "weak-password". */
+function changeUserPassword(email, currentPassword, newPassword) {
+  const users = getUsers();
+  const user = users.find(function (item) {
+    return item.email.toLowerCase() === String(email || "").toLowerCase();
+  });
+
+  if (!user || currentPassword !== user.password) {
+    return "wrong-password";
+  }
+
+  if (typeof newPassword !== "string" || newPassword.length < 6) {
+    return "weak-password";
+  }
+
+  user.password = newPassword;
+  writeStore(USER_KEY, users);
+
+  return "success";
+}
+
 /* Activate or deactivate a user. Inactive users cannot log in
    (js/login.js shows "Account is deactivated"). */
 function setUserStatus(email, status) {
@@ -755,6 +790,21 @@ function getActivityById(id) {
   });
 }
 
+/* Only the activities that belong to one department. The
+   coordinator pages use this so a coordinator can never see or
+   manage another department's activities. */
+function getActivitiesForDepartment(departmentCode) {
+  const wanted = String(departmentCode || "");
+
+  if (!wanted) {
+    return [];
+  }
+
+  return getActivities().filter(function (activity) {
+    return activity.department === wanted;
+  });
+}
+
 /* Work out the current status of an activity.
    The checks run in this order:
    cancelled -> completed -> closed -> upcoming -> open. */
@@ -793,8 +843,273 @@ function getActivityStatus(activity) {
   return ACTIVITY_STATUS.OPEN;
 }
 
-// Read the whole registration list from localStorage.
-// Demo-only: this will be replaced by a real backend (Flask + MySQL).
+/* Add a new activity. The coordinator pages pass the department
+   and the coordinator's name; the id, the starting registration
+   count and the cancelled flag are set here.
+   (will be replaced by a real backend - Flask + MySQL) */
+function addActivity(details) {
+  const changes = details || {};
+  const activities = getActivities();
+
+  const title = String(changes.title || "").trim();
+  const type = String(changes.type || "").trim();
+  const department = String(changes.department || "").trim();
+  const date = String(changes.date || "").trim();
+  const time = String(changes.time || "").trim();
+  const endTime = String(changes.endTime || "").trim();
+  const venue = String(changes.venue || "").trim();
+  const description = String(changes.description || "").trim();
+  const registrationStart = String(changes.registrationStart || "").trim();
+  const registrationDeadline = String(
+    changes.registrationDeadline || ""
+  ).trim();
+  const maxParticipants = Number(changes.maxParticipants);
+  const eligibility = changes.eligibility || {};
+  const eligibleDepartments = Array.isArray(eligibility.departments)
+    ? eligibility.departments.slice()
+    : [];
+  const eligibleYears = Array.isArray(eligibility.years)
+    ? eligibility.years.map(Number)
+    : [];
+
+  if (!title) {
+    return { ok: false, error: "Please enter the title." };
+  }
+
+  if (!type) {
+    return { ok: false, error: "Please choose the activity type." };
+  }
+
+  if (!department) {
+    return { ok: false, error: "Your account has no department assigned." };
+  }
+
+  if (!date) {
+    return { ok: false, error: "Please choose the activity date." };
+  }
+
+  if (!time) {
+    return { ok: false, error: "Please enter the start time." };
+  }
+
+  if (!endTime) {
+    return { ok: false, error: "Please enter the end time." };
+  }
+
+  if (!venue) {
+    return { ok: false, error: "Please enter the venue." };
+  }
+
+  if (!description) {
+    return { ok: false, error: "Please enter the description." };
+  }
+
+  if (!registrationStart) {
+    return {
+      ok: false,
+      error: "Please choose when registration opens.",
+    };
+  }
+
+  if (!registrationDeadline) {
+    return {
+      ok: false,
+      error: "Please choose the registration deadline.",
+    };
+  }
+
+  if (
+    !Number.isFinite(maxParticipants) ||
+    maxParticipants <= 0 ||
+    Math.floor(maxParticipants) !== maxParticipants
+  ) {
+    return {
+      ok: false,
+      error: "The participant limit must be a positive whole number.",
+    };
+  }
+
+  if (eligibleYears.length === 0) {
+    return { ok: false, error: "Please choose at least one year." };
+  }
+
+  if (eligibleDepartments.length === 0) {
+    return { ok: false, error: "Please choose at least one department." };
+  }
+
+  if (registrationDeadline > date) {
+    return {
+      ok: false,
+      error: "The registration deadline must be on or before the activity date.",
+    };
+  }
+
+  if (registrationStart > registrationDeadline) {
+    return {
+      ok: false,
+      error: "Registration must open on or before the registration deadline.",
+    };
+  }
+
+  const startMoment = parseDateAtTime(date, time, false);
+  const endMoment = parseDateAtTime(date, endTime, false);
+
+  if (!startMoment || !endMoment) {
+    return {
+      ok: false,
+      error: "Please enter valid start and end times.",
+    };
+  }
+
+  if (endMoment <= startMoment) {
+    return { ok: false, error: "The end time must be after the start time." };
+  }
+
+  const now = new Date();
+  const today =
+    now.getFullYear() +
+    "-" +
+    String(now.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(now.getDate()).padStart(2, "0");
+
+  if (date < today) {
+    return { ok: false, error: "The activity date cannot be in the past." };
+  }
+
+  const nextId = activities.reduce(function (highest, activity) {
+    return Math.max(highest, Number(activity.id) || 0);
+  }, 0) + 1;
+
+  const activity = {
+    id: nextId,
+    title: title,
+    type: type,
+    department: department,
+    date: date,
+    time: time,
+    endTime: endTime,
+    venue: venue,
+    description: description,
+    registrationStart: registrationStart,
+    registrationDeadline: registrationDeadline,
+    maxParticipants: maxParticipants,
+    registeredCount: 0,
+    eligibility: {
+      departments: eligibleDepartments,
+      years: eligibleYears,
+    },
+    cancelled: false,
+    postedBy: String(changes.postedBy || "").trim(),
+  };
+
+  activities.push(activity);
+  writeStore(ACTIVITY_KEY, activities);
+
+  return { ok: true, activity: activity };
+}
+
+/* Update an activity. Validation: the deadline must be on or
+   before the activity date, the limit must be a positive
+   number, and the limit cannot drop below the number of
+   students already registered. */
+function updateActivity(id, changes) {
+  const activities = getActivities();
+  const activity = activities.find(function (item) {
+    return item.id === id;
+  });
+
+  if (!activity) {
+    return { ok: false, error: "Activity not found." };
+  }
+
+  if (changes.registrationDeadline > changes.date) {
+    return {
+      ok: false,
+      error: "The registration deadline must be on or before the activity date.",
+    };
+  }
+
+  if (
+    changes.registrationStart &&
+    changes.registrationStart > changes.registrationDeadline
+  ) {
+    return {
+      ok: false,
+      error: "Registration must open on or before the registration deadline.",
+    };
+  }
+
+  const limit = Number(changes.maxParticipants);
+
+  if (!Number.isFinite(limit) || limit <= 0) {
+    return {
+      ok: false,
+      error: "The participant limit must be a positive number.",
+    };
+  }
+
+  const alreadyRegistered = getRegisteredCount(id);
+
+  if (limit < alreadyRegistered) {
+    return {
+      ok: false,
+      error: "The limit cannot be lower than the " + alreadyRegistered +
+        " student(s) already registered.",
+    };
+  }
+
+  changes.maxParticipants = limit;
+  Object.assign(activity, changes);
+  writeStore(ACTIVITY_KEY, activities);
+
+  return { ok: true };
+}
+
+/* Cancel an activity. Its registrations are kept, but no new
+   registrations are accepted (see getActivityStatus). The
+   coordinator pages can also save an optional reason. */
+function cancelActivity(id, reason) {
+  const activities = getActivities();
+  const activity = activities.find(function (item) {
+    return item.id === id;
+  });
+
+  if (!activity) {
+    return { ok: false, error: "Activity not found." };
+  }
+
+  activity.cancelled = true;
+  activity.cancelReason = String(reason || "").trim();
+  writeStore(ACTIVITY_KEY, activities);
+
+  return { ok: true };
+}
+
+/* Delete an activity, and also remove all of its
+   registrations. */
+function deleteActivity(id) {
+  const activities = getActivities().filter(function (activity) {
+    return activity.id !== id;
+  });
+  writeStore(ACTIVITY_KEY, activities);
+
+  const registrations = getAllRegistrations().filter(function (item) {
+    return item.activityId !== id;
+  });
+  writeStore(REGISTRATION_KEY, registrations);
+
+  return { ok: true };
+}
+
+/* =========================================================
+   Registrations
+   (will be replaced by a real backend - Flask + MySQL)
+   ========================================================= */
+
+/* Read the registration list. Broken or stale records are
+   dropped silently, so old browser storage can never crash
+   a page (for example after a user or activity is deleted). */
 function getAllRegistrations() {
   return readStore(REGISTRATION_KEY, []).filter(function (item) {
     // item can be null or broken when old data is present.
@@ -802,35 +1117,20 @@ function getAllRegistrations() {
       return false;
     }
 
-  if (!saved) {
-    return [];
-  }
-
-  try {
-    const list = JSON.parse(saved);
-
-    if (!Array.isArray(list)) {
-      return [];
+    if (
+      typeof item.activityId !== "number" ||
+      typeof item.studentEmail !== "string"
+    ) {
+      return false;
     }
 
-    // Keep only valid { studentEmail, activityId } records. Old or
-    // damaged records are ignored so no page breaks.
-    return list.filter(function (registration) {
-      return (
-        registration &&
-        typeof registration === "object" &&
-        typeof registration.activityId === "number" &&
-        typeof registration.studentEmail === "string"
-      );
-    });
-  } catch (error) {
-    // If the saved text is broken, start with an empty list.
-    return [];
-  }
+    return (
+      Boolean(getActivityById(item.activityId)) &&
+      Boolean(getUserByEmail(item.studentEmail))
+    );
+  });
 }
 
-// Save the whole registration list back to localStorage.
-// Demo-only: this will be replaced by a real backend (Flask + MySQL).
 function saveRegistrations(list) {
   writeStore(REGISTRATION_KEY, list);
 }
@@ -852,6 +1152,20 @@ function getRegistrationsForStudent(email) {
 function getRegistrationsForActivity(id) {
   return getAllRegistrations().filter(function (registration) {
     return registration.activityId === id;
+  });
+}
+
+/* Every registration that belongs to an activity posted by one
+   department. Used by the coordinator pages. */
+function getRegistrationsForDepartment(departmentCode) {
+  const activityIds = getActivitiesForDepartment(departmentCode).map(
+    function (activity) {
+      return activity.id;
+    }
+  );
+
+  return getAllRegistrations().filter(function (registration) {
+    return activityIds.indexOf(registration.activityId) !== -1;
   });
 }
 
@@ -1001,7 +1315,11 @@ function registerForActivity(email, id) {
   }
 
   const list = getAllRegistrations();
-  list.push({ studentEmail: email, activityId: id });
+  list.push({
+    studentEmail: email,
+    activityId: id,
+    registeredAt: new Date().toISOString(),
+  });
   saveRegistrations(list);
 
   return {
@@ -1010,6 +1328,12 @@ function registerForActivity(email, id) {
     message: "Registration successful.",
   };
 }
+
+/* =========================================================
+   Student helpers
+   These build on the activity status above, so nothing reads
+   a stale activity.status field any more.
+   ========================================================= */
 
 // Number of free places left for an activity.
 function getSeatsLeft(id) {
@@ -1053,27 +1377,49 @@ function getRegisteredActivitiesForStudent(email) {
 
 // Return the short department code, e.g. "CSE" for "Computer Science".
 function getDepartmentShortName(department) {
-  return DEPARTMENT_SHORT_NAMES[department] || department || "";
-}
-
-// Return a friendly department label, e.g. "Computer Science (CSE)".
-function getDepartmentLabel(department) {
-  const shortName = getDepartmentShortName(department);
-
   if (!department) {
     return "";
   }
 
-  return shortName && shortName !== department
-    ? department + " (" + shortName + ")"
-    : department;
+  const wanted = String(department).toLowerCase();
+  const match = getDepartments().find(function (item) {
+    return (
+      item.code.toLowerCase() === wanted ||
+      item.name.toLowerCase() === wanted
+    );
+  });
+
+  return match ? match.code : department;
 }
 
-// Return every activity type used in the sample data.
+// Return a friendly department label, e.g. "Computer Science (CSE)".
+function getDepartmentLabel(department) {
+  if (!department) {
+    return "";
+  }
+
+  const wanted = String(department).toLowerCase();
+  const match = getDepartments().find(function (item) {
+    return (
+      item.code.toLowerCase() === wanted ||
+      item.name.toLowerCase() === wanted
+    );
+  });
+
+  if (!match) {
+    return department;
+  }
+
+  return match.code && match.code !== match.name
+    ? match.name + " (" + match.code + ")"
+    : match.name;
+}
+
+// Return every activity type used in the saved activities.
 function getActivityTypes() {
   const types = [];
 
-  ACTIVITIES.forEach(function (activity) {
+  getActivities().forEach(function (activity) {
     if (activity.type && types.indexOf(activity.type) === -1) {
       types.push(activity.type);
     }
@@ -1081,6 +1427,216 @@ function getActivityTypes() {
 
   return types.sort();
 }
+
+// True once the activity's start date and time have arrived.
+function hasActivityStarted(activity) {
+  if (!activity || !activity.date) {
+    return false;
+  }
+
+  const start = activity.time
+    ? parseDateAtTime(activity.date, activity.time, false)
+    : parseDateAtTime(activity.date, "", false);
+
+  return start ? start.getTime() <= Date.now() : false;
+}
+
+// Students may cancel until the activity actually starts.
+function canCancelRegistration(activity) {
+  if (!activity) {
+    return false;
+  }
+
+  const status = getActivityStatus(activity);
+
+  if (
+    status === ACTIVITY_STATUS.COMPLETED ||
+    status === ACTIVITY_STATUS.CANCELLED
+  ) {
+    return false;
+  }
+
+  return !hasActivityStarted(activity);
+}
+
+// Readable eligibility summary for the details modal.
+function getEligibilityText(activity) {
+  if (!activity || !activity.eligibility) {
+    return "Open to all students";
+  }
+
+  const departments = Array.isArray(activity.eligibility.departments)
+    ? activity.eligibility.departments
+    : ["All"];
+  const years = Array.isArray(activity.eligibility.years)
+    ? activity.eligibility.years
+    : [];
+  const departmentText =
+    departments.indexOf("All") !== -1
+      ? "All departments"
+      : departments.map(getDepartmentLabel).join(", ");
+  const yearText = years.length
+    ? "Year" + (years.length > 1 ? "s " : " ") + years.join(", ")
+    : "All years";
+
+  return departmentText + " · " + yearText;
+}
+
+/* The single source of truth for the Register button state.
+   Returns { state, reason } where state is "registered",
+   "cancelled", "completed", "upcoming", "closed", "full",
+   "not-eligible" or "open". */
+function getRegistrationState(student, activity) {
+  if (!activity) {
+    return { state: "not-found", reason: "Activity not found" };
+  }
+
+  const email = student && student.email ? student.email : "";
+  const isRegistered =
+    email &&
+    getRegistrationsForStudent(email).some(function (registration) {
+      return registration.activityId === activity.id;
+    });
+
+  if (isRegistered) {
+    return { state: "registered", reason: "" };
+  }
+
+  const status = getActivityStatus(activity);
+
+  if (status === ACTIVITY_STATUS.CANCELLED) {
+    return {
+      state: "cancelled",
+      reason: "This activity has been cancelled.",
+    };
+  }
+
+  if (status === ACTIVITY_STATUS.COMPLETED) {
+    return {
+      state: "completed",
+      reason: "This activity has already been completed.",
+    };
+  }
+
+  if (status === ACTIVITY_STATUS.UPCOMING) {
+    return {
+      state: "upcoming",
+      reason:
+        "Registration has not opened yet. It opens on " +
+        formatDate(activity.registrationStart) + ".",
+    };
+  }
+
+  if (status === ACTIVITY_STATUS.CLOSED) {
+    if (isDeadlinePassed(activity)) {
+      return {
+        state: "closed",
+        reason: "The registration deadline has passed.",
+      };
+    }
+
+    if (isActivityFull(activity.id)) {
+      return { state: "full", reason: "All seats are taken." };
+    }
+
+    return { state: "closed", reason: "Registration is closed." };
+  }
+
+  const check = checkEligibility(student, activity);
+
+  if (!check.eligible) {
+    return { state: "not-eligible", reason: check.reason };
+  }
+
+  if (isActivityFull(activity.id)) {
+    return { state: "full", reason: "All seats are taken." };
+  }
+
+  return { state: "open", reason: "" };
+}
+
+/* The old status helpers below are kept for the student pages,
+   but they now read getActivityStatus() instead of activity.status. */
+
+// Readable label for the activity card badge.
+function getActivityStatusLabel(activity) {
+  const status = getActivityStatus(activity);
+
+  if (status === ACTIVITY_STATUS.OPEN) {
+    return "Ongoing";
+  }
+
+  if (status === ACTIVITY_STATUS.UPCOMING) {
+    return "Upcoming";
+  }
+
+  if (status === ACTIVITY_STATUS.CLOSED) {
+    return "Closed";
+  }
+
+  if (status === ACTIVITY_STATUS.COMPLETED) {
+    return "Past";
+  }
+
+  if (status === ACTIVITY_STATUS.CANCELLED) {
+    return "Cancelled";
+  }
+
+  return "";
+}
+
+// CSS class for the activity card badge.
+function getActivityStatusClass(activity) {
+  const status = getActivityStatus(activity);
+
+  if (status === ACTIVITY_STATUS.OPEN) {
+    return "status-ongoing";
+  }
+
+  if (status === ACTIVITY_STATUS.UPCOMING) {
+    return "status-upcoming";
+  }
+
+  return "status-past";
+}
+
+/* Status shown on the My Registrations page:
+   upcoming, ongoing or completed. */
+function getRegistrationStatus(activity) {
+  const status = getActivityStatus(activity);
+
+  if (status === ACTIVITY_STATUS.OPEN) {
+    return "ongoing";
+  }
+
+  if (
+    status === ACTIVITY_STATUS.COMPLETED ||
+    status === ACTIVITY_STATUS.CANCELLED
+  ) {
+    return "completed";
+  }
+
+  return "upcoming";
+}
+
+// Readable label for the registration status badge.
+function getRegistrationStatusLabel(activity) {
+  const status = getRegistrationStatus(activity);
+
+  if (status === "completed") {
+    return "Completed";
+  }
+
+  if (status === "ongoing") {
+    return "Ongoing";
+  }
+
+  return "Upcoming";
+}
+
+/* =========================================================
+   Date helpers
+   ========================================================= */
 
 // Turn "2026-11-12" into "12 Nov 2026" for display.
 function formatDate(iso) {
@@ -1165,14 +1721,17 @@ function parseDateAtTime(dateValue, timeValue, useEndOfDay) {
   return Number.isNaN(result.getTime()) ? null : result;
 }
 
-// The moment an activity ends (its date plus its time).
+// The moment an activity ends (its date plus its end time).
 function getActivityEnd(activity) {
   if (!activity || !activity.date) {
     return null;
   }
 
-  const withTime = activity.time
-    ? parseDateAtTime(activity.date, activity.time, false)
+  // New activities store an end time; older ones only have a
+  // start time, so fall back to that.
+  const timeValue = activity.endTime || activity.time;
+  const withTime = timeValue
+    ? parseDateAtTime(activity.date, timeValue, false)
     : null;
 
   // If there is no usable time, treat the whole day as the activity.
@@ -1198,169 +1757,27 @@ function isBeforeRegistrationStart(activity) {
 }
 
 // True when the registration deadline is already over.
+// The deadline lasts until the end of its day.
 function isDeadlinePassed(activity) {
   if (!activity || !activity.registrationDeadline) {
     return false;
   }
 
-  const deadline = new Date(activity.registrationDeadline);
-
-  if (isNaN(deadline.getTime())) {
-    return false;
-  }
-
-  return deadline < new Date();
-}
-
-/* Turn an activity's date and time into a real Date object.
-   Used to decide whether an activity has started yet. */
-function getActivityStartDate(activity) {
-  if (!activity || !activity.date) {
-    return null;
-  }
-
-  const dateParts = String(activity.date).split("-").map(Number);
-
-  if (dateParts.length !== 3 || dateParts.some(isNaN)) {
-    return null;
-  }
-
-  let hours = 0;
-  let minutes = 0;
-  const timeMatch = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(
-    String(activity.time || "").trim()
+  const deadline = parseDateAtTime(
+    activity.registrationDeadline,
+    "",
+    true
   );
 
-  if (timeMatch) {
-    hours = Number(timeMatch[1]) % 12;
-    minutes = Number(timeMatch[2]);
-
-    if (timeMatch[3].toUpperCase() === "PM") {
-      hours += 12;
-    }
-  }
-
-  return new Date(
-    dateParts[0],
-    dateParts[1] - 1,
-    dateParts[2],
-    hours,
-    minutes,
-    0,
-    0
-  );
-}
-
-// True once the activity's start date and time have arrived.
-function hasActivityStarted(activity) {
-  const start = getActivityStartDate(activity);
-
-  return start ? start.getTime() <= Date.now() : false;
-}
-
-// Students may cancel until the activity actually starts.
-function canCancelRegistration(activity) {
-  return (
-    !!activity &&
-    activity.status !== "past" &&
-    !hasActivityStarted(activity)
-  );
-}
-
-// Readable label for the activity card badge.
-function getActivityStatusLabel(activity) {
-  if (!activity) {
-    return "Past";
-  }
-
-  if (activity.status === "ongoing") {
-    return "Ongoing";
-  }
-
-  if (activity.status === "upcoming") {
-    return "Upcoming";
-  }
-
-  return "Past";
-}
-
-// CSS class for the activity card badge.
-function getActivityStatusClass(activity) {
-  if (!activity) {
-    return "status-past";
-  }
-
-  if (activity.status === "ongoing") {
-    return "status-ongoing";
-  }
-
-  if (activity.status === "upcoming") {
-    return "status-upcoming";
-  }
-
-  return "status-past";
-}
-
-/* Status shown on the My Registrations page:
-   upcoming, ongoing or completed. */
-function getRegistrationStatus(activity) {
-  if (!activity || activity.status === "past") {
-    return "completed";
-  }
-
-  if (activity.status === "ongoing") {
-    return "ongoing";
-  }
-
-  return "upcoming";
-}
-
-// Readable label for the registration status badge.
-function getRegistrationStatusLabel(activity) {
-  const status = getRegistrationStatus(activity);
-
-  if (status === "completed") {
-    return "Completed";
-  }
-
-  if (status === "ongoing") {
-    return "Ongoing";
-  }
-
-  return "Upcoming";
-}
-
-// Readable eligibility summary for the details modal.
-function getEligibilityText(activity) {
-  if (!activity || !activity.eligibility) {
-    return "Open to all students";
-  }
-
-  const departments = Array.isArray(activity.eligibility.departments)
-    ? activity.eligibility.departments
-    : ["All"];
-  const years = Array.isArray(activity.eligibility.years)
-    ? activity.eligibility.years
-    : [];
-  const departmentText =
-    departments.indexOf("All") !== -1
-      ? "All departments"
-      : departments.map(getDepartmentLabel).join(", ");
-  const yearText = years.length
-    ? "Year" + (years.length > 1 ? "s " : " ") + years.join(", ")
-    : "All years";
-
-  return departmentText + " · " + yearText;
+  return deadline !== null && deadline < new Date();
 }
 
 /* Build the student object saved by js/login.js
    (email, name, department, year and role). */
 function getCurrentStudent() {
-  const email = sessionStorage.getItem("email") || "";
-
   return {
-    email: email,
-    name: sessionStorage.getItem("name") || getDemoUserName(email, ""),
+    email: sessionStorage.getItem("email") || "",
+    name: sessionStorage.getItem("name") || "",
     department: sessionStorage.getItem("department") || "",
     year: Number(sessionStorage.getItem("year")) || 0,
     role: sessionStorage.getItem("role") || "",
@@ -1410,229 +1827,4 @@ function checkEligibility(student, activity) {
   }
 
   return { eligible: true, reason: "" };
-}
-
-/* The single source of truth for the Register button state.
-   Returns { state, reason } where state is "registered",
-   "not-eligible", "full", "closed", "open" or "not-found". */
-function getRegistrationState(student, activity) {
-  if (!activity) {
-    return { state: "not-found", reason: "Activity not found" };
-  }
-
-  const email = student && student.email ? student.email : "";
-  const isRegistered =
-    email &&
-    getRegistrationsForStudent(email).some(function (registration) {
-      return registration.activityId === activity.id;
-    });
-
-  if (isRegistered) {
-    return { state: "registered", reason: "" };
-  }
-
-  const check = checkEligibility(student, activity);
-
-  if (!check.eligible) {
-    return { state: "not-eligible", reason: check.reason };
-  }
-
-  if (isActivityFull(activity.id)) {
-    return { state: "full", reason: "" };
-  }
-
-  if (isDeadlinePassed(activity)) {
-    return { state: "closed", reason: "" };
-  }
-
-  return { state: "open", reason: "" };
-}
-
-/* Register a student for an activity.
-   Returns: "success", "already", "not-eligible", "full",
-   "closed" or "not-found". */
-function registerForActivity(email, id) {
-  const activity = getActivityById(id);
-
-  if (!activity) {
-    return "not-found";
-  }
-
-  if (!email) {
-    return "not-eligible";
-  }
-
-  // Block the same student from registering twice.
-  const alreadyRegistered = getRegistrationsForStudent(email).some(
-    function (registration) {
-      return registration.activityId === id;
-    }
-  );
-
-  if (alreadyRegistered) {
-    return "already";
-  }
-
-  // Block students who do not meet the eligibility rules.
-  const check = checkEligibility(getCurrentStudent(), activity);
-
-  if (!check.eligible) {
-    return "not-eligible";
-  }
-
-  // Block registration when the activity is full.
-  if (getRegisteredCount(id) >= activity.maxParticipants) {
-    return "full";
-  }
-
-  // Block registration after the deadline has passed.
-  if (isDeadlinePassed(activity)) {
-    return "closed";
-  }
-
-  const list = getAllRegistrations();
-  list.push({ studentEmail: email, activityId: id });
-  saveRegistrations(list);
-
-  return "success";
-}
-
-// Remove one registration.
-// Demo-only: this will be replaced by a real backend (Flask + MySQL).
-function cancelRegistration(email, id) {
-  if (!email) {
-    return;
-  }
-
-  const wantedEmail = String(email).toLowerCase();
-  const list = getAllRegistrations().filter(function (registration) {
-    const sameEmail =
-      registration.studentEmail.toLowerCase() === wantedEmail;
-    return !(sameEmail && registration.activityId === id);
-  });
-
-  saveRegistrations(list);
-}
-
-/* =========================================================
-   Demo user data
-   Demo-only. This will be replaced by a real backend
-   (Flask + MySQL) so profile and password changes are stored
-   in the database instead of this browser.
-   ========================================================= */
-const DEMO_USER_KEY = "damsDemoUserData";
-const DEMO_DEFAULT_PASSWORD = "123456";
-
-// Read the demo user overrides from localStorage.
-function getDemoUserData() {
-  const saved = localStorage.getItem(DEMO_USER_KEY);
-
-  if (!saved) {
-    return {};
-  }
-
-  try {
-    const data = JSON.parse(saved);
-
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      return {};
-    }
-
-    return data;
-  } catch (error) {
-    return {};
-  }
-}
-
-// Save the demo user overrides back to localStorage.
-function saveDemoUserData(data) {
-  localStorage.setItem(DEMO_USER_KEY, JSON.stringify(data));
-}
-
-// Find the saved demo record for one email (case-insensitive).
-function getDemoUserRecord(email) {
-  if (!email) {
-    return null;
-  }
-
-  const data = getDemoUserData();
-  const key = Object.keys(data).find(function (savedEmail) {
-    return savedEmail.toLowerCase() === String(email).toLowerCase();
-  });
-
-  return key ? data[key] : null;
-}
-
-// Name saved by the profile page, or the original demo name.
-function getDemoUserName(email, fallback) {
-  const record = getDemoUserRecord(email);
-
-  return record && typeof record.name === "string" && record.name.trim()
-    ? record.name
-    : fallback || "";
-}
-
-// Password saved by the profile page, or the original demo password.
-function getDemoUserPassword(email, fallback) {
-  const record = getDemoUserRecord(email);
-
-  return record && typeof record.password === "string" && record.password
-    ? record.password
-    : fallback || "";
-}
-
-// Save a new display name for the demo student.
-function saveDemoUserName(email, name) {
-  if (!email) {
-    return false;
-  }
-
-  const trimmedName = String(name || "").trim();
-
-  if (!trimmedName) {
-    return false;
-  }
-
-  const data = getDemoUserData();
-  const existingKey = Object.keys(data).find(function (savedEmail) {
-    return savedEmail.toLowerCase() === String(email).toLowerCase();
-  });
-  const key = existingKey || email;
-
-  data[key] = Object.assign({}, data[key], { name: trimmedName });
-  saveDemoUserData(data);
-  sessionStorage.setItem("name", trimmedName);
-
-  return true;
-}
-
-// Change a demo student's password after checking the current one.
-function changeDemoPassword(email, currentPassword, newPassword) {
-  if (!email) {
-    return "not-found";
-  }
-
-  const expectedPassword = getDemoUserPassword(
-    email,
-    DEMO_DEFAULT_PASSWORD
-  );
-
-  if (currentPassword !== expectedPassword) {
-    return "wrong-password";
-  }
-
-  if (typeof newPassword !== "string" || newPassword.length < 6) {
-    return "weak-password";
-  }
-
-  const data = getDemoUserData();
-  const existingKey = Object.keys(data).find(function (savedEmail) {
-    return savedEmail.toLowerCase() === String(email).toLowerCase();
-  });
-  const key = existingKey || email;
-
-  data[key] = Object.assign({}, data[key], { password: newPassword });
-  saveDemoUserData(data);
-
-  return "success";
 }

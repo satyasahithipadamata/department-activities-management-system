@@ -1,50 +1,48 @@
 /* =========================================================
    DAMS Dashboard - Coordinator cards
-   Fills the summary numbers and builds the "My Activities"
-   list, showing only this coordinator's department.
+   Fills the five status summary cards and builds the
+   "My Activities" list, showing only this coordinator's
+   department. Data access lives in js/data.js.
    ========================================================= */
 
-// The logged-in coordinator's details (saved by js/login.js).
-const coordinator = {
-  email: sessionStorage.getItem("email") || "",
-  name: sessionStorage.getItem("name") || "",
-  department: sessionStorage.getItem("department") || "",
-};
+// The logged-in coordinator (saved by js/login.js).
+const coordinator = getCurrentStudent();
 
 // ---------- Welcome message ----------
 document.getElementById("welcome-name").textContent =
   "Welcome, " + (coordinator.name || "Coordinator") + "!";
 
-// ---------- Only the activities from this department ----------
-const activities = getActivities().filter(function (activity) {
-  return activity.department === coordinator.department;
-});
+const eventList = document.getElementById("professor-event-list");
+const emptyState = document.getElementById("professor-empty");
 
-// ---------- Small number cards ----------
-function countActivities(status) {
-  return activities.filter(function (activity) {
-    return getActivityStatus(activity) === status;
-  }).length;
+// ---------- Only the activities from this department ----------
+function getOwnActivities() {
+  return getActivitiesForDepartment(coordinator.department);
 }
 
-function updateStats() {
-  // Add up the registrations and the maximum places.
-  const totalRegistrations = activities.reduce(function (sum, activity) {
-    return sum + getRegisteredCount(activity.id);
-  }, 0);
+// ---------- Small number cards ----------
+function updateStats(activities) {
+  const counts = {};
 
-  const totalMaxParticipants = activities.reduce(function (sum, activity) {
-    return sum + activity.maxParticipants;
-  }, 0);
+  Object.keys(ACTIVITY_STATUS).forEach(function (key) {
+    counts[ACTIVITY_STATUS[key]] = 0;
+  });
 
-  document.getElementById("stat-open").textContent =
-    countActivities(ACTIVITY_STATUS.OPEN);
-  document.getElementById("stat-registrations").textContent =
-    totalRegistrations;
+  activities.forEach(function (activity) {
+    const status = getActivityStatus(activity);
+    counts[status] = (counts[status] || 0) + 1;
+  });
+
   document.getElementById("stat-upcoming").textContent =
-    countActivities(ACTIVITY_STATUS.UPCOMING);
-  document.getElementById("stat-max-participants").textContent =
-    totalMaxParticipants;
+    counts[ACTIVITY_STATUS.UPCOMING];
+  document.getElementById("stat-open").textContent =
+    counts[ACTIVITY_STATUS.OPEN];
+  document.getElementById("stat-closed").textContent =
+    counts[ACTIVITY_STATUS.CLOSED];
+  document.getElementById("stat-completed").textContent =
+    counts[ACTIVITY_STATUS.COMPLETED];
+  document.getElementById("stat-cancelled").textContent =
+    counts[ACTIVITY_STATUS.CANCELLED];
 }
 
 // ---------- Simple inline SVG pictures ----------
@@ -108,6 +106,17 @@ function createActivityRow(activity, index) {
   ];
 
   const status = getActivityStatus(activity);
+  const limit = Number(activity.maxParticipants) || 0;
+  const cancelButton =
+    status === ACTIVITY_STATUS.CANCELLED ||
+    status === ACTIVITY_STATUS.COMPLETED
+      ? ""
+      : `
+        <button
+          class="btn-mini btn-cancel"
+          type="button"
+          data-activity-id="${activity.id}"
+        >Cancel</button>`;
 
   return `
     <article class="event-row">
@@ -117,49 +126,44 @@ function createActivityRow(activity, index) {
 
       <div class="row-info">
         <div class="row-title-row">
-          <h3 class="row-title">${activity.title}</h3>
+          <h3 class="row-title">${escapeHtml(activity.title)}</h3>
           ${statusBadge(status)}
         </div>
         <p class="row-meta">
           ${tagIcon}
-          <span>${activity.type}</span>
+          <span>${escapeHtml(activity.type)}</span>
         </p>
         <p class="row-meta">
           ${calendarIcon}
-          <span>${formatDate(activity.date)} &middot; ${activity.time}</span>
+          <span>${formatDate(activity.date)} &middot; ${escapeHtml(activity.time)}</span>
         </p>
         <p class="row-meta">
           ${pinIcon}
-          <span>${activity.venue}</span>
+          <span>${escapeHtml(activity.venue)}</span>
         </p>
       </div>
 
       <div class="registration-box">
         <span class="registration-number">
-          ${getRegisteredCount(activity.id)} / ${activity.maxParticipants}
+          ${getRegisteredCount(activity.id)} / ${limit}
         </span>
         <span class="registration-label">Registrations</span>
       </div>
 
       <div class="row-action-stack">
-        <!-- Details page not created yet -->
-        <a class="btn-details" href="#">View Details</a>
-        ${status === ACTIVITY_STATUS.CANCELLED ? "" : `
-          <button
-            class="btn-mini btn-cancel"
-            type="button"
-            data-activity-id="${activity.id}"
-          >Cancel</button>`}
+        <a class="btn-details" href="professor-activities.html">View Details</a>
+        ${cancelButton}
       </div>
     </article>`;
 }
 
-// ---------- Draw the activity rows ----------
-const eventList = document.getElementById("professor-event-list");
-
+// ---------- Draw the activity rows and the stat cards ----------
 function renderRows() {
+  const activities = getOwnActivities();
+
   eventList.innerHTML = activities.map(createActivityRow).join("");
-  updateStats();
+  emptyState.hidden = activities.length > 0;
+  updateStats(activities);
 }
 
 renderRows();
@@ -175,7 +179,7 @@ eventList.addEventListener("click", function (event) {
   const id = Number(button.dataset.activityId);
   const activity = getActivityById(id);
 
-  if (!activity) {
+  if (!activity || activity.department !== coordinator.department) {
     return;
   }
 
@@ -191,15 +195,6 @@ eventList.addEventListener("click", function (event) {
       if (!result.ok) {
         showToast(result.error, "error");
         return;
-      }
-
-      // Update the copy used by this page and draw it again.
-      const current = activities.find(function (item) {
-        return item.id === id;
-      });
-
-      if (current) {
-        current.cancelled = true;
       }
 
       renderRows();

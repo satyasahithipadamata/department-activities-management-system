@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Activity | Department Activities Management System</title>
+
+  <!-- Relative stylesheet links -->
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<!-- The visible name is "Coordinator" but the role key and the
+     file name stay "professor" so the login logic keeps working. -->
+<body class="theme-professor" data-role="professor">
+
+  <!-- ===== Fixed sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- 1. Logo area -->
+    <div class="sidebar-logo">
+      <svg class="logo-flower" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+        <path class="logo-petal" d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" />
+        <path class="logo-petal" d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" />
+        <path class="logo-petal-light" d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" />
+        <path class="logo-stem" d="M12 13v13" />
+        <path class="logo-leaf" d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" />
+        <path class="logo-leaf-light" d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" />
+      </svg>
+      <span class="logo-text">Department Activities<br />Management System</span>
+    </div>
+
+    <!-- 2. Navigation links -->
+    <nav class="sidebar-nav" aria-label="Coordinator navigation">
+      <a class="nav-link" href="professor-dashboard.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <!-- This page is current -->
+      <a class="nav-link active" href="professor-post-activity.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M12 8v8M8 12h8" />
+        </svg>
+        <span>Post Activity</span>
+      </a>
+
+      <a class="nav-link" href="professor-activities.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+        <span>My Activities</span>
+      </a>
+
+      <a class="nav-link" href="professor-registrations.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="5" y="4" width="14" height="17" rx="2" />
+          <path d="M9 4V3h6v1M9 11h6M9 15h4" />
+        </svg>
+        <span>Registrations</span>
+      </a>
+
+      <a class="nav-link" href="professor-profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
+        </svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- 3. Divider, then Logout -->
+    <div class="sidebar-divider"></div>
+
+    <a class="nav-link logout-link" id="logout-link" href="login.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="M16 17l5-5-5-5" />
+        <path d="M21 12H9" />
+      </svg>
+      <span>Logout</span>
+    </a>
+
+    <!-- 4. Soft decorative tulip behind the menu -->
+    <svg class="sidebar-decoration" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+      <path d="M12 13C8 13 5 10 5 6c0-1.5.4-3 1-4 1 2.5 3 4.5 6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c4 0 7-3 7-7 0-1.5-.4-3-1-4-1 2.5-3 4.5-6 5.5V13z" fill="currentColor" />
+      <path d="M12 13c-2 0-3.5-2.5-3.5-6C8.5 4.5 10 2 12 1c2 1 3.5 3.5 3.5 6 0 3.5-1.5 6-3.5 6z" fill="currentColor" opacity="0.6" />
+      <path d="M12 13v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M12 21c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="currentColor" />
+      <path d="M12 19c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor" opacity="0.7" />
+    </svg>
+  </aside>
+
+  <!-- Dark overlay used to close the sidebar on mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ===== Main content area ===== -->
+  <main class="main-content">
+
+    <!-- Hamburger button (shown only on small screens) -->
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="sidebar"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <!-- Page heading + logged-in email -->
+    <header class="welcome">
+      <h1 id="page-title">Post Activity</h1>
+      <p class="welcome-subtitle" id="page-subtitle">
+        Create a new activity for your department. Students will see it in
+        Available Activities once registration opens.
+      </p>
+      <p class="welcome-email" id="welcome-email"></p>
+    </header>
+
+    <section class="dashboard">
+      <div class="post-layout">
+
+        <!-- ===== Activity form ===== -->
+        <form id="activity-form" novalidate>
+          <div class="form-section">
+            <h2>Activity details</h2>
+
+            <div class="form-grid">
+              <div class="form-field span-2">
+                <label for="activity-title">Title</label>
+                <input id="activity-title" type="text" maxlength="100" autocomplete="off" />
+                <p class="field-error" id="activity-title-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-type">Activity type</label>
+                <select id="activity-type">
+                  <option value="">Select a type</option>
+                  <option value="Technical">Technical</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Workshop">Workshop</option>
+                  <option value="Seminar">Seminar</option>
+                  <option value="Other">Other</option>
+                </select>
+                <p class="field-error" id="activity-type-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-department">Department</label>
+                <input id="activity-department" type="text" readonly />
+                <p class="form-hint">Filled automatically from your account.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-posted-by">Posted by</label>
+                <input id="activity-posted-by" type="text" readonly />
+                <p class="form-hint">Your name is shown to students.</p>
+              </div>
+
+              <div class="form-field span-2">
+                <label for="activity-description">Description</label>
+                <textarea id="activity-description" rows="4"></textarea>
+                <p class="field-error" id="activity-description-error" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>When and where</h2>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="activity-date">Activity date</label>
+                <input id="activity-date" type="date" />
+                <p class="field-error" id="activity-date-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-venue">Venue</label>
+                <input id="activity-venue" type="text" maxlength="100" autocomplete="off" />
+                <p class="field-error" id="activity-venue-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-start-time">Start time</label>
+                <input id="activity-start-time" type="time" />
+                <p class="field-error" id="activity-start-time-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-end-time">End time</label>
+                <input id="activity-end-time" type="time" />
+                <p class="field-error" id="activity-end-time-error" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>Registration</h2>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="activity-registration-start">Registration opens</label>
+                <input id="activity-registration-start" type="date" />
+                <p class="field-error" id="activity-registration-start-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-registration-deadline">Registration deadline</label>
+                <input id="activity-registration-deadline" type="date" />
+                <p class="field-error" id="activity-registration-deadline-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="activity-limit">Participant limit</label>
+                <input id="activity-limit" type="number" min="1" step="1" />
+                <p class="field-error" id="activity-limit-error" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>Eligibility</h2>
+
+            <div class="form-field">
+              <label>Allowed years</label>
+              <div class="check-row">
+                <label class="check-item">
+                  <input type="checkbox" class="year-check" value="1" checked /> Year 1
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="year-check" value="2" checked /> Year 2
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="year-check" value="3" checked /> Year 3
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="year-check" value="4" checked /> Year 4
+                </label>
+              </div>
+              <p class="field-error" id="activity-years-error" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="check-item">
+                <input type="checkbox" id="select-all-departments" /> Select all departments
+              </label>
+              <div class="check-row" id="department-checks"></div>
+              <p class="field-error" id="activity-departments-error" role="alert"></p>
+            </div>
+          </div>
+
+          <p class="error-banner" id="form-error" role="alert"></p>
+
+          <div class="form-actions">
+            <button class="btn-action-primary" type="submit" id="submit-button">
+              Post Activity
+            </button>
+            <button class="btn-action-secondary" type="button" id="reset-button">
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <!-- ===== Live student preview ===== -->
+        <aside class="preview-panel" aria-labelledby="preview-heading">
+          <h2 id="preview-heading">Student preview</h2>
+          <p class="muted-text">This is how students will see your activity.</p>
+
+          <article class="event-card preview-card">
+            <div class="event-banner banner-lavender" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor"
+                   stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="12" y="14" width="40" height="26" rx="3" />
+                <path d="M8 48h48M27 48l1-8h8l1 8" />
+                <path d="M21 22h12M21 28h18" />
+              </svg>
+            </div>
+
+            <div class="event-body">
+              <div class="event-title-row">
+                <h3 class="event-title" id="preview-title">Your activity title</h3>
+                <span id="preview-status"></span>
+              </div>
+
+              <p class="event-meta" id="preview-type">Activity type</p>
+              <p class="event-meta" id="preview-datetime">Date and time</p>
+              <p class="event-meta" id="preview-venue">Venue</p>
+              <p class="event-meta" id="preview-deadline">Registration deadline</p>
+              <p class="event-meta" id="preview-seats">Participant limit</p>
+              <p class="eligibility-note" id="preview-eligibility">
+                Open to all students
+              </p>
+              <p class="preview-description" id="preview-description">
+                Your description will appear here.
+              </p>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Relative script links -->
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <!-- admin-ui.js provides the shared toasts used on every page -->
+  <script src="js/admin-ui.js"></script>
+  <script src="js/professor-post-activity.js"></script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

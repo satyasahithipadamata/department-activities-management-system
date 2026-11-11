@@ -1348,3 +1348,773 @@ body.theme-admin .welcome-email {
     max-width: none;
   }
 }
+
+/* =========================================================
+   Coordinator pages (green + lavender theme)
+   Every rule below is scoped to body.theme-professor so the
+   student and admin pages keep their existing colours.
+   ========================================================= */
+
+/* The button rules below set display, which would otherwise
+   override the browser's default [hidden] style. */
+body.theme-professor [hidden] {
+  display: none !important;
+}
+
+/* ---------- Dashboard: five status cards ---------- */
+body.theme-professor .stat-grid-five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+body.theme-professor .stat-card {
+  background: #ffffff;
+  border-color: var(--active-bg);
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+/* ---------- Shared toolbar controls ---------- */
+body.theme-professor .search-input,
+body.theme-professor .filter-select {
+  color: var(--theme-text);
+  background: #ffffff;
+  border: 1.5px solid var(--active-bg);
+}
+
+body.theme-professor .search-input:focus,
+body.theme-professor .filter-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(76, 175, 122, 0.18);
+}
+
+body.theme-professor .btn-ghost {
+  color: var(--theme-text);
+  background: #ffffff;
+  border: 1.5px solid var(--active-bg);
+}
+
+body.theme-professor .btn-ghost:hover {
+  background: var(--green-soft);
+}
+
+body.theme-professor .btn-ghost:focus-visible,
+body.theme-professor .btn-mini:focus-visible {
+  outline: 2px solid var(--green-hover);
+  outline-offset: 2px;
+}
+
+/* Button elements need the same reset as the anchor buttons. */
+body.theme-professor .btn-action-primary,
+body.theme-professor .btn-action-secondary {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Coordinator table ---------- */
+body.theme-professor .table-scroll {
+  padding-bottom: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.theme-professor .activity-table {
+  min-width: 980px;
+  background: #ffffff;
+  border: 1px solid var(--active-bg);
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+body.theme-professor .activity-table th {
+  color: var(--dark-green);
+  background: var(--green-soft);
+  border-bottom: 1px solid var(--active-bg);
+}
+
+body.theme-professor .activity-table td {
+  color: var(--theme-text);
+  border-top: 1px solid var(--active-bg);
+  vertical-align: top;
+}
+
+body.theme-professor .activity-table tbody tr:hover {
+  background: var(--green-light);
+}
+
+body.theme-professor .cell-sub {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  opacity: 0.72;
+}
+
+/* ---------- Small row buttons ---------- */
+body.theme-professor .row-actions {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+body.theme-professor .btn-mini {
+  display: inline-block;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+body.theme-professor .btn-edit {
+  color: var(--dark-green);
+  background: var(--green-soft);
+}
+
+body.theme-professor .btn-edit:hover {
+  background: var(--green-medium);
+}
+
+body.theme-professor .btn-view {
+  color: var(--dark-purple);
+  background: var(--lavender);
+}
+
+body.theme-professor .btn-view:hover {
+  background: var(--lavender-medium);
+}
+
+body.theme-professor .btn-registrations {
+  color: var(--dark-green);
+  background: var(--green-medium);
+}
+
+body.theme-professor .btn-registrations:hover {
+  background: var(--green);
+  color: #ffffff;
+}
+
+body.theme-professor .btn-delete {
+  color: #b3261e;
+  background: #fdecea;
+}
+
+body.theme-professor .btn-delete:hover {
+  background: #f9d9d5;
+}
+
+body.theme-professor .btn-mini.is-disabled {
+  color: #64748b;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* ---------- Status badges ---------- */
+body.theme-professor .badge-upcoming,
+body.theme-professor .badge-active {
+  color: var(--dark-purple);
+  background: var(--lavender);
+}
+
+/* ---------- Empty states ---------- */
+body.theme-professor .empty-state {
+  color: var(--theme-text);
+  background: #ffffff;
+  border: 1px dashed var(--active-bg);
+}
+
+body.theme-professor .empty-state[hidden] {
+  display: none;
+}
+
+body.theme-professor .empty-state p {
+  margin: 0 0 14px;
+}
+
+body.theme-professor .empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+body.theme-professor .empty-state .btn-action-primary {
+  display: inline-block;
+  margin-top: 2px;
+}
+
+body.theme-professor .muted-text {
+  color: var(--theme-text);
+  opacity: 0.72;
+}
+
+/* ---------- Summary chips and progress bar ---------- */
+body.theme-professor .summary-chip {
+  background: #ffffff;
+  border: 1px solid var(--active-bg);
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+body.theme-professor .chip-number {
+  color: var(--theme-text);
+}
+
+body.theme-professor .chip-label {
+  color: var(--theme-text);
+  opacity: 0.72;
+}
+
+body.theme-professor .summary-status {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--theme-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+body.theme-professor .summary-bar {
+  margin: -8px 0 22px;
+}
+
+body.theme-professor .summary-bar[hidden] {
+  display: none;
+}
+
+body.theme-professor .summary-bar-track {
+  height: 10px;
+  overflow: hidden;
+  background: var(--green-soft);
+  border: 1px solid var(--active-bg);
+  border-radius: 999px;
+}
+
+body.theme-professor .summary-bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green), var(--lavender-medium));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+body.theme-professor .summary-bar-text {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--theme-text);
+  opacity: 0.78;
+}
+
+/* ---------- Modals and details list ---------- */
+body.theme-professor .dams-modal-overlay {
+  background: var(--overlay-bg);
+}
+
+body.theme-professor .dams-modal {
+  background: #ffffff;
+  border: 1px solid var(--active-bg);
+  box-shadow: 0 16px 48px rgba(36, 84, 58, 0.24);
+}
+
+body.theme-professor .dams-modal-header h2 {
+  color: var(--theme-text);
+}
+
+body.theme-professor .dams-modal-close {
+  color: var(--theme-text);
+}
+
+body.theme-professor .dams-modal-close:hover {
+  color: var(--dark-green);
+  background: var(--green-soft);
+}
+
+body.theme-professor .dams-modal-close:focus-visible {
+  outline: 2px solid var(--green-hover);
+  outline-offset: 2px;
+}
+
+body.theme-professor .confirm-message {
+  color: var(--theme-text);
+}
+
+body.theme-professor .details-list div {
+  border-bottom: 1px solid var(--active-bg);
+}
+
+body.theme-professor .details-list dt {
+  color: var(--theme-text);
+  opacity: 0.72;
+}
+
+body.theme-professor .details-list dd {
+  color: var(--theme-text);
+}
+
+body.theme-professor .details-list p {
+  color: var(--theme-text);
+}
+
+body.theme-professor .details-list .details-description {
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.theme-professor .details-list .details-description dd {
+  text-align: left;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Forms (post activity, cancel and profile) ---------- */
+body.theme-professor .form-field label {
+  color: var(--theme-text);
+}
+
+body.theme-professor .form-field input,
+body.theme-professor .form-field select,
+body.theme-professor .form-field textarea {
+  width: 100%;
+  color: var(--theme-text);
+  background: #ffffff;
+  border: 1.5px solid var(--active-bg);
+}
+
+body.theme-professor .form-field input:focus,
+body.theme-professor .form-field select:focus,
+body.theme-professor .form-field textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(76, 175, 122, 0.18);
+}
+
+body.theme-professor .form-field input[readonly] {
+  color: var(--theme-text);
+  background: var(--green-light);
+  opacity: 0.85;
+}
+
+body.theme-professor .form-field input.input-error,
+body.theme-professor .form-field select.input-error,
+body.theme-professor .form-field textarea.input-error {
+  border-color: #a8324a;
+  box-shadow: 0 0 0 3px rgba(168, 50, 74, 0.12);
+}
+
+body.theme-professor .field-error {
+  min-height: 1.05em;
+  color: #a8324a;
+  font-weight: 600;
+}
+
+body.theme-professor .form-hint {
+  color: var(--theme-text);
+  opacity: 0.72;
+}
+
+body.theme-professor .check-item {
+  color: var(--theme-text);
+}
+
+body.theme-professor .check-item input {
+  accent-color: var(--green);
+}
+
+body.theme-professor .form-actions {
+  margin-top: 4px;
+}
+
+/* ---------- Post Activity layout + live preview ---------- */
+body.theme-professor .post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+body.theme-professor .post-layout > form {
+  min-width: 0;
+}
+
+body.theme-professor .form-section {
+  margin-bottom: 20px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid var(--active-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+body.theme-professor .form-section h2 {
+  margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  color: var(--theme-text);
+}
+
+body.theme-professor .preview-panel {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  padding: 20px;
+  background: linear-gradient(180deg, var(--green-soft), var(--green-light));
+  border: 1px solid var(--active-bg);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+body.theme-professor .preview-panel h2 {
+  margin: 0 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  color: var(--theme-text);
+}
+
+body.theme-professor .preview-panel .muted-text {
+  margin: 0;
+}
+
+body.theme-professor .preview-card {
+  margin-top: 14px;
+}
+
+body.theme-professor .preview-card:hover {
+  transform: none;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+body.theme-professor .preview-card .event-banner {
+  min-height: 96px;
+}
+
+body.theme-professor .preview-card .event-banner svg {
+  width: 56px;
+  height: 56px;
+}
+
+body.theme-professor .preview-description {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--theme-text);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+body.theme-professor .preview-panel .eligibility-note {
+  text-align: left;
+  opacity: 0.78;
+}
+
+/* ---------- Profile page ---------- */
+body.theme-professor .profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+body.theme-professor .profile-card,
+body.theme-professor .form-card {
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid var(--active-bg);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+body.theme-professor .profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--active-bg);
+}
+
+body.theme-professor .avatar {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--dark-purple);
+  background: linear-gradient(135deg, var(--lavender), var(--green-soft));
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+body.theme-professor .profile-header h2 {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--theme-text);
+  overflow-wrap: anywhere;
+}
+
+body.theme-professor .profile-role {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 10px;
+  color: var(--dark-green);
+  background: var(--green-soft);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+body.theme-professor .profile-list {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+}
+
+body.theme-professor .profile-list div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+body.theme-professor .profile-list dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--theme-text);
+  opacity: 0.7;
+}
+
+body.theme-professor .profile-list dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--theme-text);
+  overflow-wrap: anywhere;
+}
+
+body.theme-professor .profile-actions {
+  margin-top: 22px;
+}
+
+body.theme-professor .name-form {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--active-bg);
+}
+
+body.theme-professor .name-form[hidden] {
+  display: none;
+}
+
+body.theme-professor .form-card h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  color: var(--theme-text);
+}
+
+body.theme-professor .form-card .form-hint {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  color: var(--dark-purple);
+  background: var(--lavender-light);
+  border: 1px solid var(--active-bg);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 1;
+}
+
+body.theme-professor .form-card .form-field {
+  margin-bottom: 14px;
+}
+
+body.theme-professor .form-card .form-actions {
+  margin-top: 6px;
+}
+
+body.theme-professor .form-card .btn-action-primary {
+  width: 100%;
+}
+
+/* ---------- Toasts ---------- */
+body.theme-professor .toast {
+  box-shadow: 0 8px 24px rgba(36, 84, 58, 0.22);
+}
+
+body.theme-professor .toast-success {
+  color: var(--dark-green);
+  background: var(--green-soft);
+  border-left: 4px solid var(--green);
+}
+
+/* =========================================================
+   Coordinator responsive layout
+   ========================================================= */
+@media (max-width: 1280px) {
+  body.theme-professor .stat-grid-five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  body.theme-professor .post-layout {
+    grid-template-columns: 1fr;
+  }
+
+  body.theme-professor .preview-panel {
+    position: static;
+  }
+
+  body.theme-professor .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  body.theme-professor .stat-grid-five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* My Activities turns into stacked cards on tablets and phones. */
+  body.theme-professor .table-cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  body.theme-professor .table-cards,
+  body.theme-professor .table-cards tbody,
+  body.theme-professor .table-cards tr,
+  body.theme-professor .table-cards td {
+    display: block;
+    width: 100%;
+  }
+
+  body.theme-professor .table-cards {
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  body.theme-professor .table-cards tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  body.theme-professor .table-cards tr {
+    padding: 6px 16px;
+    background: #ffffff;
+    border: 1px solid var(--active-bg);
+    border-radius: 14px;
+    box-shadow: 0 10px 26px var(--card-shadow);
+  }
+
+  body.theme-professor .table-cards tr:hover {
+    background: #ffffff;
+  }
+
+  body.theme-professor .table-cards td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    text-align: right;
+    border-top: 1px dashed var(--active-bg);
+  }
+
+  body.theme-professor .table-cards td:first-child {
+    border-top: none;
+  }
+
+  body.theme-professor .table-cards td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--theme-text);
+    opacity: 0.7;
+  }
+
+  body.theme-professor .table-cards td[data-label="Actions"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.theme-professor .table-cards td[data-label="Actions"]::before {
+    margin-bottom: 8px;
+  }
+
+  body.theme-professor .table-cards .row-actions {
+    justify-content: flex-start;
+  }
+
+  body.theme-professor .table-scroll:has(.table-cards) {
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  body.theme-professor .profile-card,
+  body.theme-professor .form-card,
+  body.theme-professor .form-section,
+  body.theme-professor .preview-panel {
+    padding: 20px;
+  }
+
+  body.theme-professor .profile-header {
+    align-items: flex-start;
+  }
+
+  body.theme-professor .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.35rem;
+  }
+
+  body.theme-professor .profile-list div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  body.theme-professor .form-actions .btn-action-primary,
+  body.theme-professor .form-actions .btn-action-secondary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  body.theme-professor .stat-grid-five {
+    grid-template-columns: 1fr;
+  }
+
+  body.theme-professor .page-toolbar {
+    align-items: stretch;
+  }
+
+  body.theme-professor .search-input,
+  body.theme-professor .filter-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  body.theme-professor .page-toolbar .btn-ghost,
+  body.theme-professor .page-toolbar .btn-action-primary {
+    width: 100%;
+  }
+
+  body.theme-professor .details-list div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  body.theme-professor .details-list dd {
+    text-align: left;
+  }
+}

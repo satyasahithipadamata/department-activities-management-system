@@ -124,13 +124,13 @@ nameForm.addEventListener("submit", function (event) {
   }
 
   // Demo-only: this will be replaced by a Flask API call.
-  const saved = saveDemoUserName(studentEmail, newName);
+  const saved = updateUserName(studentEmail, newName);
 
-  if (!saved) {
+  if (!saved.ok) {
     showFieldError(
       nameInput,
       nameError,
-      "Could not save your name. Please try again."
+      saved.error || "Could not save your name. Please try again."
     );
     return;
   }
@@ -194,7 +194,7 @@ passwordForm.addEventListener("submit", function (event) {
   }
 
   // Demo-only: this will be replaced by a Flask API call.
-  const result = changeDemoPassword(
+  const result = changeUserPassword(
     studentEmail,
     currentPassword,
     newPassword

@@ -102,22 +102,20 @@ function validateForm(form) {
   if (isValid) {
     const role = form.dataset.role; // "professor", "student" or "admin"
 
-    // find() looks through the list for an account where both the
-    // email and the password match. Each card only searches its own
-    // role's list, so a student cannot log in on the professor card.
-    const matchedAccount = accounts.find(function (account) {
-      // Demo-only: js/data.js stores name/password changes made on the
-      // profile page. This will be replaced by a Flask API later.
-      const expectedPassword =
-        typeof getDemoUserPassword === "function"
-          ? getDemoUserPassword(account.email, account.password)
-          : account.password;
-
-      return (
-        email.toLowerCase() === account.email.toLowerCase() &&
-        password === expectedPassword
-      );
-    });
+    // Each card only searches its own role's users, so a
+    // student cannot log in on the coordinator card.
+    // (getUsers() lives in js/data.js and is shared with
+    // the admin "Manage Users" page.)
+    const matchedAccount = getUsers()
+      .filter(function (user) {
+        return user.role === role;
+      })
+      .find(function (user) {
+        return (
+          email.toLowerCase() === user.email.toLowerCase() &&
+          password === user.password
+        );
+      });
 
     if (matchedAccount) {
       // Deactivated accounts cannot log in.
@@ -135,12 +133,7 @@ function validateForm(form) {
       // Also save the name, department and year so the
       // dashboards can show them (empty string if not set).
       // The name can be updated from the student profile page.
-      const displayName =
-        typeof getDemoUserName === "function"
-          ? getDemoUserName(matchedAccount.email, matchedAccount.name || "")
-          : (matchedAccount.name || "");
-
-      sessionStorage.setItem("name", displayName);
+      sessionStorage.setItem("name", matchedAccount.name || "");
       sessionStorage.setItem("department", matchedAccount.department || "");
       sessionStorage.setItem("year", matchedAccount.year || "");
 
